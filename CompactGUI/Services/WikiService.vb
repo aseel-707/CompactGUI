@@ -117,21 +117,22 @@ Public Class WikiService : Implements IWikiService
 
         Dim workingGame = parsedSteamWikiResults.Find(Function(game) game.SteamID = appid)
 
-        If workingGame Is Nothing Then Return Nothing
-        Dim estimatedRatio As Decimal
-        Dim totaldataPoints As Integer = workingGame.CompressionResults.Sum(Function(x) x.TotalResults)
+        If workingGame Is Nothing OrElse workingGame.CompressionResults Is Nothing OrElse workingGame.CompressionResults.Count = 0 Then Return Nothing
+        Dim estimatedRatio As Decimal = 0D
+        Dim validDataPoints As Integer = 0
 
         For Each compressionResult In workingGame.CompressionResults
-            Dim ratio = compressionResult.AfterBytes / compressionResult.BeforeBytes
+            If compressionResult.BeforeBytes <= 0 OrElse compressionResult.TotalResults <= 0 Then Continue For
+            Dim ratio = CDec(compressionResult.AfterBytes) / CDec(compressionResult.BeforeBytes)
             estimatedRatio += ratio * compressionResult.TotalResults
+            validDataPoints += compressionResult.TotalResults
         Next
+
+        If validDataPoints <= 0 Then Return Nothing
 
         workingGame.CompressionResults.Sort(Function(x, y) x.CompType.CompareTo(y.CompType))
 
-        'TODO: Adjust this return to account for selected level of aggressiveness in settings
-        'Dim poorlyCompressedExt = workingGame.PoorlyCompressedExtensions.Where(Function(k) k.Value > 100).Select(Function(k) k.Key)
-
-        estimatedRatio /= totaldataPoints
+        estimatedRatio /= validDataPoints
         Return (estimatedRatio, workingGame.Confidence, workingGame.PoorlyCompressedExtensions, workingGame.CompressionResults)
     End Function
 

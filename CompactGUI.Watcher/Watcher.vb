@@ -66,27 +66,38 @@ Partial Public Class Watcher : Inherits ObservableRecipient : Implements IRecipi
         BGCompactor = New BackgroundCompactor(Array.Empty(Of String), _logger, settingsService)
 
 
-        InitializeWatchedFoldersAsync()
+        Dim initTask = InitializeWatchedFoldersSafelyAsync()
 
 
     End Sub
+
+    Private Async Function InitializeWatchedFoldersSafelyAsync() As Task
+        Try
+            Await InitializeWatchedFoldersAsync()
+        Catch ex As Exception
+            _logger.LogError(ex, "Failed to initialize watched folders.")
+        End Try
+    End Function
 
     Private _idleHandler As EventHandler = AddressOf OnSystemIdle
     Private _isSystemIdle As Boolean = False
 
     Private Async Sub OnSystemIdle()
-        If Not _isSystemIdle Then WatcherLog.SystemIdleDetected(_logger)
-        _isSystemIdle = True
+        Try
+            If Not _isSystemIdle Then WatcherLog.SystemIdleDetected(_logger)
+            _isSystemIdle = True
 
-        'Skip idle analysis if the background mode is not set to IdleOnly
-        Dim bgMode = _settingsService.AppSettings.BackgroundModeSelection
-        If bgMode <> BackgroundMode.IdleOnly Then Return
+            'Skip idle analysis if the background mode is not set to IdleOnly
+            Dim bgMode = _settingsService.AppSettings.BackgroundModeSelection
+            If bgMode <> BackgroundMode.IdleOnly Then Return
 
-        BGCompactor.ResumeCompacting()
-        If IsRunning Then Return
+            BGCompactor.ResumeCompacting()
+            If IsRunning Then Return
 
-        Await RunWatcher(False)
-
+            Await RunWatcher(False)
+        Catch ex As Exception
+            _logger.LogError(ex, "Unhandled exception during idle watcher execution.")
+        End Try
     End Sub
 
 

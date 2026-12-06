@@ -39,3 +39,7 @@ file = "ja-JP.toml"
 [locales."de-DE"]
 version = 1
 file = "de-DE.toml"
+
+[locales."ar-SA"]
+version = 1
+file = "ar-SA.toml"

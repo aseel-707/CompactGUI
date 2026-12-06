@@ -63,11 +63,32 @@
                                    Visibility="{Binding Folder.HasAdditionalActiveCompressionFiles, Converter={StaticResource BooleanToVisibilityConverter}}" />
                     </StackPanel>
                 </StackPanel>
-                <ProgressBar Height="30"
-                             Margin="0 50 0 50"
-                             Background="{StaticResource CardBackground}"
-                             Foreground="#92F1AB"
-                             Value="{Binding CompressionProgress, Mode=OneWay}" />
+                <StackPanel Margin="0 36 0 36">
+                    <Grid Margin="0 0 0 8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Bottom" Orientation="Horizontal">
+                            <TextBlock Margin="0 0 4 0" FontSize="12" Foreground="{StaticResource TextFillColorSecondaryBrush}" loc:L.Value="Files" />
+                            <TextBlock Margin="0 0 16 0" FontSize="12" FontWeight="SemiBold" Text="{Binding ProcessedFilesText}" />
+                            <TextBlock Margin="0 0 4 0" FontSize="12" Foreground="{StaticResource TextFillColorSecondaryBrush}" loc:L.Value="Elapsed" />
+                            <TextBlock Margin="0 0 16 0" FontSize="12" FontWeight="SemiBold" Text="{Binding ElapsedTimeText}" />
+                            <TextBlock Margin="0 0 4 0" FontSize="12" Foreground="{StaticResource TextFillColorSecondaryBrush}" loc:L.Value="Remaining" />
+                            <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding EstimatedRemainingText}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1"
+                                   HorizontalAlignment="Right"
+                                   FontSize="20" FontWeight="SemiBold"
+                                   Foreground="#92F1AB"
+                                   Text="{Binding CompressionProgress, StringFormat={}{0}%}" />
+                    </Grid>
+                    <ProgressBar Height="30"
+                                 Minimum="0" Maximum="100"
+                                 Background="{StaticResource CardBackground}"
+                                 Foreground="#92F1AB"
+                                 Value="{Binding CompressionProgress, Mode=OneWay}" />
+                </StackPanel>
 
 
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">

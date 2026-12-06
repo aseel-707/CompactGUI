@@ -1,5 +1,7 @@
 ﻿
 Imports System.ComponentModel
+Imports System.Diagnostics
+Imports System.Windows.Threading
 
 Imports CommunityToolkit.Mvvm.ComponentModel
 Imports CommunityToolkit.Mvvm.Input
@@ -24,7 +26,21 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
     Private _CompressionStatusMessage As String = String.Empty
 
     <ObservableProperty>
+    Private _ElapsedTimeText As String = "00:00"
+
+    <ObservableProperty>
+    Private _EstimatedRemainingText As String = "--:--"
+
+    <ObservableProperty>
+    Private _ProcessedFilesText As String = "0 / 0"
+
+    <ObservableProperty>
     Private _AlwaysShowDetailsCompressionMode As Boolean = False
+
+    Private ReadOnly _operationStopwatch As New Stopwatch()
+    Private ReadOnly _statsTimer As DispatcherTimer
+    Private _lastProcessedBytes As Long
+    Private _lastTotalBytes As Long
 
     Private ReadOnly _watcher As Watcher.Watcher
     Private ReadOnly _snackbarService As CustomSnackBarService
@@ -42,6 +58,34 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
         AddHandler folder.CompressionOptions.PropertyChanged, AddressOf OnFolderCompressionOptionsPropertyChanged
         AddHandler _appSettings.PropertyChanged, AddressOf OnAppSettingsPropertyChanged
 
+        _statsTimer = New DispatcherTimer With {.Interval = TimeSpan.FromMilliseconds(500)}
+        AddHandler _statsTimer.Tick, AddressOf OnStatsTimerTick
+
+        If folder.FolderActionState = ActionState.Working Then
+            StartLiveStats()
+        End If
+
+    End Sub
+
+    Private Sub StartLiveStats()
+        _lastProcessedBytes = 0
+        _lastTotalBytes = 0
+        ElapsedTimeText = "00:00"
+        EstimatedRemainingText = "--:--"
+        ProcessedFilesText = $"0 / {If(Folder?.AnalysisResults?.Count, 0):N0}"
+        _operationStopwatch.Restart()
+        _statsTimer.Start()
+    End Sub
+
+    Private Sub OnStatsTimerTick(sender As Object, e As EventArgs)
+        UpdateLiveTimeStats()
+    End Sub
+
+    Private Sub UpdateLiveTimeStats()
+        Dim elapsed = _operationStopwatch.Elapsed
+        ElapsedTimeText = Core.CompressionProgressStats.FormatDuration(elapsed)
+        Dim remaining = Core.CompressionProgressStats.EstimateRemaining(elapsed, _lastProcessedBytes, _lastTotalBytes, CompressionProgress)
+        EstimatedRemainingText = Core.CompressionProgressStats.FormatRemaining(remaining)
     End Sub
 
     Private Sub OnAppSettingsPropertyChanged(sender As Object, e As PropertyChangedEventArgs)
@@ -137,6 +181,24 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
 
     Private Sub OnFolderPropertyChanged(sender As Object, e As PropertyChangedEventArgs)
         If e.PropertyName = NameOf(Folder.FolderActionState) Then
+            Select Case Folder.FolderActionState
+                Case ActionState.Working
+                    If Not _operationStopwatch.IsRunning Then
+                        If CompressionProgress = 0 AndAlso _operationStopwatch.ElapsedMilliseconds = 0 Then
+                            StartLiveStats()
+                        Else
+                            _operationStopwatch.Start()
+                            _statsTimer.Start()
+                        End If
+                    End If
+                Case ActionState.Paused
+                    _operationStopwatch.Stop()
+                    _statsTimer.Stop()
+                Case Else
+                    _operationStopwatch.Reset()
+                    _statsTimer.Stop()
+            End Select
+
             OnPropertyChanged(NameOf(IsAnalysing))
             OnPropertyChanged(NameOf(IsNotResultsOrAnalysing))
             OnPropertyChanged(NameOf(CompressionDisplayLevel))
@@ -144,9 +206,16 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
             OnPropertyChanged(NameOf(TotalFiles))
 
         ElseIf e.PropertyName = NameOf(Folder.CompressionProgress) Then
-            CompressionProgress = Folder.CompressionProgress.ProgressPercent
-            CompressionProgressFile = Folder.CompressionProgress.FileName.Replace(Folder.FolderName, "")
-            CompressionStatusMessage = GetCompressionStatusMessage(Folder.CompressionProgress.Status)
+            Dim prog = Folder.CompressionProgress
+            CompressionProgress = prog.ProgressPercent
+            CompressionProgressFile = If(prog.FileName, String.Empty).Replace(Folder.FolderName, "")
+            CompressionStatusMessage = GetCompressionStatusMessage(prog.Status)
+            _lastProcessedBytes = prog.ProcessedBytes
+            _lastTotalBytes = prog.TotalBytes
+            If prog.TotalFiles > 0 Then
+                ProcessedFilesText = $"{prog.ProcessedFiles:N0} / {prog.TotalFiles:N0}"
+            End If
+            UpdateLiveTimeStats()
 
         ElseIf e.PropertyName = NameOf(Folder.HasInsufficientFreeSpaceForUncompression) Then
             NotifyCanUncompressChanged()
@@ -251,6 +320,8 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
 
 
     Public Sub Dispose() Implements IDisposable.Dispose
+        _statsTimer.Stop()
+        RemoveHandler _statsTimer.Tick, AddressOf OnStatsTimerTick
         RemoveHandler Folder.PropertyChanged, AddressOf OnFolderPropertyChanged
         RemoveHandler Folder.CompressionOptions.PropertyChanged, AddressOf OnFolderCompressionOptionsPropertyChanged
         RemoveHandler _appSettings.PropertyChanged, AddressOf OnAppSettingsPropertyChanged

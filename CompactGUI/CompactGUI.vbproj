@@ -59,8 +59,9 @@
     <PackageReference Include="Gameloop.Vdf.JsonConverter" Version="0.2.1" />
     <PackageReference Include="gong-wpf-dragdrop" Version="4.0.0" />
     <PackageReference Include="IridiumIO.MVVM.VBSourceGenerators" Version="0.6.1" PrivateAssets="All" />
-    <PackageReference Include="LazyTranslate" Version="0.1.5" />
-    <PackageReference Include="LazyTranslate.CatalogueBuilder" Version="0.1.5" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="LazyTranslate" Version="0.1.6" />
+    <PackageReference Include="LazyTranslate.CatalogueBuilder" Version="0.1.6" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="9.0.7" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.7" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.7" />
@@ -76,12 +77,6 @@
     <ProjectReference Include="..\CompactGUI.Core\CompactGUI.Core.csproj" />
     <ProjectReference Include="..\CompactGUI.Logging\CompactGUI.Logging.csproj" />
     <ProjectReference Include="..\CompactGUI.Watcher\CompactGUI.Watcher.vbproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="FunctionalConverters">
-      <HintPath>..\..\FunctionalConverters\FunctionalConverters\bin\Release\net6.0-windows\FunctionalConverters.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
   <ItemGroup>

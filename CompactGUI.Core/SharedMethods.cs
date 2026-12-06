@@ -284,7 +284,9 @@ public static class SharedMethods
 
                 if (!rule.FileSystemRights.HasFlag(FileSystemRights.Write)) continue;
                 if (rule.IdentityReference is not SecurityIdentifier ruleSID) continue;
-                if (!ruleSID.Equals(userSID) && !userGroupSIDs.Contains(ruleSID)) continue;
+                bool matchesUser = userSID is not null && ruleSID.Equals(userSID);
+                bool matchesGroup = userGroupSIDs is not null && userGroupSIDs.Contains(ruleSID);
+                if (!matchesUser && !matchesGroup) continue;
 
                 if (rule.AccessControlType == AccessControlType.Deny)
                 {

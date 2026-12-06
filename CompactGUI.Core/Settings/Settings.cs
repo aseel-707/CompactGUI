@@ -65,14 +65,25 @@ public partial class Settings : ObservableRecipient
 
     private void UpdateNextScheduledBackgroundRun()
     {
-        DateTime nextRun = scheduledBackgroundLastRan.Date
-                 .AddDays(scheduledBackgroundInterval)
-                 .AddHours(scheduledBackgroundHour)
-                 .AddMinutes(scheduledBackgroundMinute);
         DateTime now = DateTime.Now;
-        while (nextRun <= now)
+        int intervalDays = Math.Max(1, ScheduledBackgroundInterval);
+        int hour = Math.Clamp(ScheduledBackgroundHour, 0, 23);
+        int minute = Math.Clamp(ScheduledBackgroundMinute, 0, 59);
+
+        DateTime baseDate = ScheduledBackgroundLastRan == DateTime.MinValue
+            ? now.Date
+            : ScheduledBackgroundLastRan.Date;
+
+        DateTime nextRun = baseDate
+            .AddDays(ScheduledBackgroundLastRan == DateTime.MinValue ? 0 : intervalDays)
+            .AddHours(hour)
+            .AddMinutes(minute);
+
+        if (nextRun <= now)
         {
-            nextRun = nextRun.AddDays(scheduledBackgroundInterval == 0 ? 1 : scheduledBackgroundInterval);
+            double daysBehind = (now - nextRun).TotalDays;
+            int steps = (int)Math.Floor(daysBehind / intervalDays) + 1;
+            nextRun = nextRun.AddDays(steps * intervalDays);
         }
 
         NextScheduledBackgroundRun = nextRun;

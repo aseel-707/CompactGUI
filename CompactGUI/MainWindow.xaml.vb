@@ -31,7 +31,7 @@ Class MainWindow : Implements INavigationWindow, INotifyPropertyChanged
         AddHandler Application.GetService(Of HomeViewModel)().PropertyChanged, AddressOf HVPropertyChanged
         AddHandler navigationService.GetNavigationControl.Navigated, AddressOf OnNavigated
 
-        If _SettingsService.AppSettings.WindowWidth > 0 Then
+        If _SettingsService.AppSettings.WindowWidth > 0 AndAlso _SettingsService.AppSettings.WindowHeight > 0 Then
             Width = _SettingsService.AppSettings.WindowWidth
             Height = _SettingsService.AppSettings.WindowHeight
             Left = _SettingsService.AppSettings.WindowLeft
@@ -87,27 +87,27 @@ Class MainWindow : Implements INavigationWindow, INotifyPropertyChanged
     Public Event PropertyChanged As PropertyChangedEventHandler Implements INotifyPropertyChanged.PropertyChanged
 
     Public Sub SetServiceProvider(serviceProvider As IServiceProvider) Implements INavigationWindow.SetServiceProvider
-        Throw New NotImplementedException()
+        NavigationView.SetServiceProvider(serviceProvider)
     End Sub
 
     Public Sub SetPageService(navigationViewPageProvider As INavigationViewPageProvider) Implements INavigationWindow.SetPageService
-        Throw New NotImplementedException()
+        NavigationView.SetPageProviderService(navigationViewPageProvider)
     End Sub
 
     Public Sub ShowWindow() Implements INavigationWindow.ShowWindow
-        Throw New NotImplementedException()
+        Show()
     End Sub
 
     Public Sub CloseWindow() Implements INavigationWindow.CloseWindow
-        Throw New NotImplementedException()
+        Close()
     End Sub
 
     Public Function GetNavigation() As INavigationView Implements INavigationWindow.GetNavigation
-        Throw New NotImplementedException()
+        Return NavigationView
     End Function
 
     Public Function Navigate(pageType As Type) As Boolean Implements INavigationWindow.Navigate
-        Throw New NotImplementedException()
+        Return NavigationView.Navigate(pageType)
     End Function
 
     Private Sub MainWindow_Closing(sender As Object, e As CancelEventArgs)
@@ -123,7 +123,7 @@ Class MainWindow : Implements INavigationWindow, INotifyPropertyChanged
     Private Sub NavigationView_Loaded(sender As Object, e As RoutedEventArgs)
         NavigationView.ApplyTemplate()
         Dim contentPresenter = TryCast(NavigationView.Template.FindName("PART_NavigationViewContentPresenter", NavigationView), Visual)
-        If contentPresenter Is Nothing Then Throw New InvalidOperationException("fuck")
+        If contentPresenter Is Nothing Then Return
         LiveBlurBackground.SetSource(QueueHostBorder, contentPresenter)
     End Sub
 End Class

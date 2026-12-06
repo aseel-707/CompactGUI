@@ -96,13 +96,26 @@
                                     </ToolTip>
                                 </Border.ToolTip>
                             </Border>
-                            <ProgressBar Grid.Column="4"
-                                         Height="5"
-                                         Margin="10 0 0 0" VerticalAlignment="Center"
-                                         Background="{StaticResource CardBackgroundPressed}"
-                                         Foreground="#92F1AB"
-                                         Visibility="{Binding FolderActionState, Converter={StaticResource FolderActionStateWorkingToVisibilityConverter}}"
-                                         Value="{Binding CompressionProgress.ProgressPercent}" />
+                            <Grid Grid.Column="4"
+                                  Margin="10 0 0 0" VerticalAlignment="Center"
+                                  Visibility="{Binding FolderActionState, Converter={StaticResource FolderActionStateWorkingToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ProgressBar Grid.Column="0"
+                                             Height="5"
+                                             Minimum="0" Maximum="100"
+                                             VerticalAlignment="Center"
+                                             Background="{StaticResource CardBackgroundPressed}"
+                                             Foreground="#92F1AB"
+                                             Value="{Binding CompressionProgress.ProgressPercent}" />
+                                <TextBlock Grid.Column="1"
+                                           Margin="6 0 0 0" VerticalAlignment="Center"
+                                           FontSize="11" FontWeight="SemiBold"
+                                           Foreground="#92F1AB"
+                                           Text="{Binding CompressionProgress.ProgressPercent, StringFormat={}{0}%}" />
+                            </Grid>
                         </Grid>
                         <TextBlock Grid.Row="2" Margin="0 4 0 0"
                                    FontSize="10" Foreground="{StaticResource PaletteAmberBrush}"

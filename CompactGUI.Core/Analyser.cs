@@ -128,8 +128,11 @@ public sealed class Analyser : IDisposable
 
     public List<ExtensionResult> GetPoorlyCompressedExtensions()
     {
+        if (_analysedFileDetails is null || _analysedFileDetails.Count == 0)
+            return new List<ExtensionResult>();
+
         // Only use PLINQ if the list is large enough to benefit from parallel processing
-        IEnumerable<AnalysedFileDetails> query = _analysedFileDetails?.Count <= 10000
+        IEnumerable<AnalysedFileDetails> query = _analysedFileDetails.Count <= 10000
             ? _analysedFileDetails
             : _analysedFileDetails.AsParallel();
 

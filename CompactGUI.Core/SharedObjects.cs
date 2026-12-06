@@ -30,13 +30,29 @@ public struct CompressionProgress
     public string FileName { get; set; }
     public string[] ActiveFiles { get; set; }
     public CompressionProgressStatus? Status { get; set; }
+    public int ProcessedFiles { get; set; }
+    public int TotalFiles { get; set; }
+    public long ProcessedBytes { get; set; }
+    public long TotalBytes { get; set; }
 
-    public CompressionProgress(int progressPercent, string fileName, string[]? activeFiles = null, CompressionProgressStatus? status = null)
+    public CompressionProgress(
+        int progressPercent,
+        string fileName,
+        string[]? activeFiles = null,
+        CompressionProgressStatus? status = null,
+        int processedFiles = 0,
+        int totalFiles = 0,
+        long processedBytes = 0,
+        long totalBytes = 0)
     {
-        ProgressPercent = progressPercent;
+        ProgressPercent = Math.Clamp(progressPercent, 0, 100);
         FileName = fileName;
         ActiveFiles = activeFiles ?? Array.Empty<string>();
         Status = status;
+        ProcessedFiles = processedFiles;
+        TotalFiles = totalFiles;
+        ProcessedBytes = processedBytes;
+        TotalBytes = totalBytes;
     }
 }
 

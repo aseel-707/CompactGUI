@@ -140,6 +140,7 @@ public sealed class Compactor : ICompressor, IDisposable
                         && !fl.Attributes.HasFlag(FileAttributes.SparseFile)
                         && !excludedFiles.Contains(fl.FileName)
                     )
+                    .OrderByDescending(fl => fl.UncompressedSize)
                     .Select(fl => new FileDetails(fl.FileName, fl.UncompressedSize, fl.CompressedSize))];
     }
 
@@ -165,14 +166,27 @@ public sealed class Compactor : ICompressor, IDisposable
             var root = Path.GetPathRoot(workingDirectory);
             if (string.IsNullOrWhiteSpace(root)) return workerCount;
 
-            long reserveBytes = totalAllocatedSize / 2 + largestAllocatedSize;
-            bool lowFreeSpace = new DriveInfo(root).AvailableFreeSpace < reserveBytes * 2;
-            return lowFreeSpace || containsDiskImage ? 1 : workerCount;
+            long availableFreeSpace = new DriveInfo(root).AvailableFreeSpace;
+            return CalculateSafeWorkerCount(workerCount, availableFreeSpace, largestAllocatedSize, containsDiskImage);
         }
         catch (IOException)
         {
             return containsDiskImage ? 1 : workerCount;
         }
+    }
+
+    public static int CalculateSafeWorkerCount(int requestedWorkers, long availableFreeSpace, long largestAllocatedSize, bool containsDiskImage)
+    {
+        int workerCount = Math.Max(1, requestedWorkers);
+        if (containsDiskImage) return 1;
+        if (largestAllocatedSize <= 0) return workerCount;
+
+        // Keep at least 1x largestAllocatedSize as safety reserve plus 1x per concurrent worker
+        long usableSpace = availableFreeSpace - largestAllocatedSize;
+        if (usableSpace < largestAllocatedSize) return 1;
+
+        long safeWorkers = usableSpace / largestAllocatedSize;
+        return (int)Math.Clamp(safeWorkers, 1, workerCount);
     }
 
 

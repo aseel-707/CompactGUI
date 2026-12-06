@@ -34,6 +34,8 @@ internal sealed class ParallelFileRunner<T>(ParallelFileRunnerOptions<T> options
     private bool cancellationRequested;
     private long processedWeight;
     private long totalWeight;
+    private int processedFiles;
+    private int totalFiles;
     private long lastProgressReportTicks;
     private CompressionProgressStatus? status;
 
@@ -44,13 +46,15 @@ internal sealed class ParallelFileRunner<T>(ParallelFileRunnerOptions<T> options
     {
         cancellationTokenSource.Token.ThrowIfCancellationRequested();
         this.totalWeight = totalWeight;
+        this.totalFiles = files.Count;
         Interlocked.Exchange(ref processedWeight, 0);
+        Interlocked.Exchange(ref processedFiles, 0);
         Interlocked.Exchange(ref lastProgressReportTicks, 0);
         status = null;
 
         if (files.Count == 0 || totalWeight == 0)
         {
-            progressMonitor?.Report(new CompressionProgress(100, ""));
+            progressMonitor?.Report(new CompressionProgress(100, "", null, null, files.Count, files.Count, totalWeight, totalWeight));
             return 0;
         }
 
@@ -91,7 +95,11 @@ internal sealed class ParallelFileRunner<T>(ParallelFileRunnerOptions<T> options
         try
         {
             FileOperationResult result = options.ProcessFile(file);
-            if (result == FileOperationResult.Success) Interlocked.Add(ref processedWeight, options.GetProgressWeight(file));
+            if (result == FileOperationResult.Success)
+            {
+                Interlocked.Add(ref processedWeight, options.GetProgressWeight(file));
+                Interlocked.Increment(ref processedFiles);
+            }
             return result;
         }
         finally
@@ -140,9 +148,10 @@ internal sealed class ParallelFileRunner<T>(ParallelFileRunnerOptions<T> options
 
     public void ReportProgress(IProgress<CompressionProgress>? progressMonitor, string fileName = "", bool force = false)
     {
+        int currentProcessedFiles = Volatile.Read(ref processedFiles);
         if (totalWeight == 0)
         {
-            if (force) progressMonitor?.Report(new CompressionProgress(100, fileName, activeFiles.Keys.ToArray(), status));
+            if (force) progressMonitor?.Report(new CompressionProgress(100, fileName, activeFiles.Keys.ToArray(), status, currentProcessedFiles, totalFiles, 0, 0));
             return;
         }
 
@@ -150,7 +159,9 @@ internal sealed class ParallelFileRunner<T>(ParallelFileRunnerOptions<T> options
         if (!force && now - Interlocked.Read(ref lastProgressReportTicks) < progressIntervalTicks) return;
 
         Interlocked.Exchange(ref lastProgressReportTicks, now);
-        progressMonitor?.Report(new CompressionProgress((int)((double)Interlocked.Read(ref processedWeight) / totalWeight * 100.0), fileName, activeFiles.Keys.ToArray(), status));
+        long currentProcessedWeight = Interlocked.Read(ref processedWeight);
+        int percent = (int)((double)currentProcessedWeight / totalWeight * 100.0);
+        progressMonitor?.Report(new CompressionProgress(percent, fileName, activeFiles.Keys.ToArray(), status, currentProcessedFiles, totalFiles, currentProcessedWeight, totalWeight));
     }
 
     public void ReportStatus(IProgress<CompressionProgress>? progressMonitor, CompressionProgressStatus? status)

@@ -1,3 +1,5 @@
+> **Note:** This repository is a modified fork of [IridiumIO/CompactGUI](https://github.com/IridiumIO/CompactGUI) with additional stability fixes, performance optimizations, Arabic (`ar-SA`) localization, a live `0%–100%` progress counter, and real-time elapsed/ETA/file-count stats.
+
 <p align="center"><img src="https://github.com/IridiumIO/CompactGUI/assets/1491536/64f66b5d-0710-4f66-8b88-6a69f7eb9b63" width="500"></p>
 
 <p align="center">
