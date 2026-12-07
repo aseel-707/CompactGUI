@@ -37,8 +37,8 @@
             </Grid.ColumnDefinitions>
 
             <Border Grid.ColumnSpan="7"
-                    Height="100"
-                    Background="#08FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="6" />
+                    Height="104"
+                    Background="#10FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="12" />
 
             <StackPanel Margin="20 0" VerticalAlignment="Center">
 
@@ -74,8 +74,8 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock FontSize="11" FontWeight="SemiBold"
-                           Foreground="{StaticResource TextControlForegroundDisabled}"
-                           Text="Original Size" TextOptions.TextFormattingMode="Display" />
+                           Foreground="#94A3B8"
+                           loc:L.Value="Original Size" TextOptions.TextFormattingMode="Display" />
                 <TextBlock Grid.Row="1"
                            FontSize="20" FontWeight="SemiBold"
                            Text="{Binding Folder.UncompressedBytes, Converter={StaticResource BytesToReadableConverter}}" />
@@ -83,14 +83,14 @@
 
                 <ui:SymbolIcon Grid.Row="1" Grid.Column="2"
                                HorizontalAlignment="Center" VerticalAlignment="Center"
-                               Foreground="{StaticResource TextControlForegroundDisabled}"
+                               Foreground="#94A3B8"
                                Symbol="ArrowRight20" />
 
 
                 <TextBlock Grid.Column="4"
                            FontSize="11" FontWeight="SemiBold"
-                           Foreground="{StaticResource TextControlForegroundDisabled}"
-                           Text="Current Size" TextOptions.TextFormattingMode="Display" />
+                           Foreground="#94A3B8"
+                           loc:L.Value="Current Size" TextOptions.TextFormattingMode="Display" />
                 <TextBlock Grid.Row="1" Grid.Column="4"
                            FontSize="20" FontWeight="SemiBold"
                            Text="{Binding Folder.CompressedBytes, Converter={StaticResource BytesToReadableConverter}}" />
@@ -107,86 +107,74 @@
 
         </Grid>
 
-        <Separator Grid.Row="2" Grid.ColumnSpan="2"
-                   Margin="0 5" VerticalAlignment="Top" />
-        <Grid Grid.Row="3" Grid.ColumnSpan="2"
-              Margin="20 10 0 10" VerticalAlignment="Center">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="110" MaxWidth="200" />
-                <ColumnDefinition Width="20" />
-                <ColumnDefinition Width="*" MinWidth="70" MaxWidth="200" />
-                <ColumnDefinition Width="20" />
-                <ColumnDefinition Width="*" MinWidth="145" MaxWidth="200" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+        <Border Grid.Row="3" Grid.ColumnSpan="2"
+                Margin="0 4 0 12" Padding="20 14"
+                Background="#10FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="12">
+            <Grid VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="110" MaxWidth="220" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" MinWidth="70" MaxWidth="220" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" MinWidth="145" MaxWidth="220" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto" />
-                <RowDefinition />
-            </Grid.RowDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
 
+                <TextBlock FontSize="11" FontWeight="SemiBold"
+                           Foreground="#94A3B8"
+                           loc:L.Value="Files Compressed" TextOptions.TextFormattingMode="Display" />
 
+                <TextBlock Grid.Row="1"
+                           Margin="0 6 0 0"
+                           FontSize="14" FontWeight="SemiBold" TextOptions.TextFormattingMode="Display">
+                    <Run Text="{Binding TotalCompressedFiles, Mode=OneWay}" />
+                    <Run Text="/" />
+                    <Run Text="{Binding TotalFiles, Mode=OneWay}" />
+                </TextBlock>
 
-            <TextBlock FontSize="10" FontWeight="SemiBold"
-                       Foreground="{StaticResource TextControlForegroundDisabled}"
-                       Text="FILES COMPRESSED" TextOptions.TextFormattingMode="Display" />
+                <Separator Grid.RowSpan="2" Grid.Column="1"
+                           Margin="0 -2" HorizontalAlignment="Left"
+                           BorderBrush="#25FFFFFF" />
 
-            <TextBlock Grid.Row="1"
-                       Margin="0 8 0 0"
-                       FontSize="13" FontWeight="SemiBold" TextOptions.TextFormattingMode="Display">
-                <Run Text="{Binding TotalCompressedFiles, Mode=OneWay}" />
-                <Run Text="of" />
-                <Run Text="{Binding TotalFiles, Mode=OneWay}" />
-            </TextBlock>
+                <TextBlock Grid.Column="2"
+                           FontSize="11" FontWeight="SemiBold"
+                           Foreground="#94A3B8"
+                           loc:L.Value="Method" TextOptions.TextFormattingMode="Display" />
 
-            <Separator Grid.RowSpan="2" Grid.Column="1"
-                       Margin="0 -2" HorizontalAlignment="Left"
-                       BorderBrush="#40FFFFFF" />
+                <TextBlock Grid.Row="1" Grid.Column="2"
+                           Margin="0 6 0 0"
+                           FontSize="14" FontWeight="SemiBold"
+                           Text="{Binding DominantCompressionMode, Converter={StaticResource CompressionLevelAbbreviatedConverter}}"
+                           TextOptions.TextFormattingMode="Display" />
 
-            <TextBlock Grid.Column="2"
-                       FontSize="10" FontWeight="SemiBold"
-                       Foreground="{StaticResource TextControlForegroundDisabled}"
-                       Text="METHOD" TextOptions.TextFormattingMode="Display" />
+                <Separator Grid.RowSpan="2" Grid.Column="3"
+                           Margin="0 -2" HorizontalAlignment="Left"
+                           BorderBrush="#25FFFFFF" />
 
-            <TextBlock Grid.Row="1" Grid.Column="2"
-                       Margin="0 8 0 0"
-                       FontSize="13" FontWeight="SemiBold"
-                       Text="{Binding DominantCompressionMode, Converter={StaticResource CompressionLevelAbbreviatedConverter}}"
-                       TextOptions.TextFormattingMode="Display" />
+                <TextBlock Grid.Column="4"
+                           FontSize="11" FontWeight="SemiBold"
+                           Foreground="#94A3B8"
+                           loc:L.Value="Folder Monitoring" TextOptions.TextFormattingMode="Display" />
 
-
-            <Separator Grid.RowSpan="2" Grid.Column="3"
-                       Margin="0 -2" HorizontalAlignment="Left"
-                       BorderBrush="#40FFFFFF" />
-
-            <TextBlock Grid.Column="4"
-                       FontSize="10" FontWeight="SemiBold"
-                       Foreground="{StaticResource TextControlForegroundDisabled}"
-                       Text="FOLDER MONITORING" TextOptions.TextFormattingMode="Display" />
-
-            <TextBlock Grid.Row="1" Grid.Column="4"
-                       Margin="0 8 0 0"
-                       FontSize="13" FontWeight="SemiBold" TextOptions.TextFormattingMode="Display">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Setter Property="Text" Value="DISABLED" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Folder.CompressionOptions.WatchFolderForChanges}" Value="True">
-                                <Setter Property="Text" Value="ENABLED" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-
-
-
-
-        </Grid>
-
-
-        <Separator Grid.Row="4" Grid.ColumnSpan="2"
-                   Margin="0 5" VerticalAlignment="Top" />
+                <Grid Grid.Row="1" Grid.Column="4" Margin="0 6 0 0">
+                    <TextBlock FontSize="14" FontWeight="SemiBold"
+                               Foreground="#4ADE80"
+                               loc:L.Value="Enabled"
+                               TextOptions.TextFormattingMode="Display"
+                               Visibility="{Binding Folder.CompressionOptions.WatchFolderForChanges, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <TextBlock FontSize="14" FontWeight="SemiBold"
+                               Foreground="#94A3B8"
+                               loc:L.Value="Disabled"
+                               TextOptions.TextFormattingMode="Display"
+                               Visibility="{Binding Folder.CompressionOptions.WatchFolderForChanges, Converter={StaticResource BooleanToInverseVisibilityConverter}}" />
+                </Grid>
+            </Grid>
+        </Border>
 
 
 

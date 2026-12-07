@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "CompactGUI.Matching/SkipListMatcher.cs",
+  "language": "csharp",
+  "kind": "ffi",
+  "crate_name": "skiplistmatcher-rs",
+  "exports": [
+    {
+      "name": "GetExcludedFiles",
+      "file": "CompactGUI.Matching/SkipListMatcher.cs",
+      "line": 7,
+      "params": [
+        {
+          "name": "rootDirectory",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "allFiles",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "IEnumerable<string>"
+        },
+        {
+          "name": "patterns",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "IEnumerable<string>"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "HashSet<string>",
+      "prototype": "CompactGUI.Core.SkipListMatcher.GetExcludedFiles(string rootDirectory, IEnumerable<string> allFiles, IEnumerable<string> patterns)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

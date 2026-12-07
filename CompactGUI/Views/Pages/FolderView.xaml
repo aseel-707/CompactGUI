@@ -22,15 +22,110 @@
         </DataTemplate>
 
         <DataTemplate x:Key="CompressingTemplate">
-            <StackPanel Margin="0 30" d:DataContext="{d:DesignInstance Type=local:FolderViewModel}" DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=UserControl}}">
-                <TextBlock HorizontalAlignment="Left"
-                           FontSize="16" FontWeight="SemiBold"
-                           Text="{Binding Folder.FolderActionState}" />
-                <TextBlock Margin="0 5 0 0"
+            <StackPanel Margin="0 16 0 24" d:DataContext="{d:DesignInstance Type=local:FolderViewModel}" DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <Border Margin="0 16 0 20" Padding="24 20"
+                        Background="#14FFFFFF" BorderBrush="#25FFFFFF" BorderThickness="1" CornerRadius="14">
+                    <StackPanel>
+                        <Grid Margin="0 0 0 14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       FontSize="18" FontWeight="SemiBold"
+                                       Text="{Binding Folder.FolderActionState}" />
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       FlowDirection="LeftToRight"
+                                       FontSize="36" FontWeight="Bold"
+                                       Foreground="#4ADE80"
+                                       Text="{Binding CompressionProgress, StringFormat={}{0}%}" />
+                        </Grid>
+
+                        <ProgressBar Height="22"
+                                     Margin="0 0 0 18"
+                                     Minimum="0" Maximum="100"
+                                     Background="#20FFFFFF"
+                                     Foreground="#4ADE80"
+                                     Value="{Binding CompressionProgress, Mode=OneWay}" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Padding="12 10"
+                                    Background="#0DFFFFFF" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock Margin="0 0 0 4"
+                                               FontSize="11"
+                                               Foreground="#94A3B8"
+                                               loc:L.Value="Remaining" />
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               FontSize="18" FontWeight="Bold"
+                                               Foreground="#38BDF8"
+                                               Text="{Binding EstimatedRemainingText}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Padding="12 10"
+                                    Background="#0DFFFFFF" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock Margin="0 0 0 4"
+                                               FontSize="11"
+                                               Foreground="#94A3B8"
+                                               loc:L.Value="Elapsed" />
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               FontSize="18" FontWeight="Bold"
+                                               Text="{Binding ElapsedTimeText}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="4" Padding="12 10"
+                                    Background="#0DFFFFFF" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock Margin="0 0 0 4"
+                                               FontSize="11"
+                                               Foreground="#94A3B8"
+                                               loc:L.Value="Files" />
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               FontSize="15" FontWeight="SemiBold"
+                                               Text="{Binding ProcessedFilesText}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="6" Padding="12 10"
+                                    Background="#0DFFFFFF" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock Margin="0 0 0 4"
+                                               FontSize="11"
+                                               Foreground="#94A3B8"
+                                               loc:L.Value="Processed" />
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               FontSize="15" FontWeight="SemiBold"
+                                               Text="{Binding ProcessedBytesText}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Margin="0 0 0 6"
                            Foreground="{StaticResource PaletteAmberBrush}"
                            Text="{Binding Folder.ActiveFileOperations, StringFormat=Finishing {0} active file operations; do not power off.}"
                            Visibility="{Binding Folder.IsCancelling, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                <TextBlock Margin="0 5 0 0"
+                <TextBlock Margin="0 0 0 8"
                            Foreground="{StaticResource PaletteAmberBrush}"
                            Text="{Binding CompressionStatusMessage}"
                            TextWrapping="Wrap">
@@ -45,65 +140,46 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
-                <StackPanel Margin="0 5 0 0" Orientation="Horizontal">
+
+                <StackPanel Margin="0 0 0 20" Orientation="Horizontal">
                     <ui:ProgressRing Width="16" Height="16"
-                                     Margin="0 0 10 0" VerticalAlignment="Top"
+                                     Margin="0 2 10 0" VerticalAlignment="Top"
                                      IsIndeterminate="True" />
                     <StackPanel>
                         <ItemsControl ItemsSource="{Binding Folder.VisibleActiveCompressionFiles}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBlock Foreground="{StaticResource AccentFillColorDisabledBrush}" Text="{Binding DisplayName, Converter={StaticResource TokenisedFolderPathConverter}}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               Foreground="#94A3B8"
+                                               Text="{Binding DisplayName, Converter={StaticResource TokenisedFolderPathConverter}}"
+                                               TextTrimming="CharacterEllipsis" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <TextBlock Margin="0 2 0 0"
-                                   Foreground="{StaticResource AccentFillColorDisabledBrush}"
+                                   Foreground="{StaticResource TextFillColorSecondaryBrush}"
                                    Text="{Binding Folder.AdditionalActiveCompressionFileCount, StringFormat=+ {0} more active}"
                                    Visibility="{Binding Folder.HasAdditionalActiveCompressionFiles, Converter={StaticResource BooleanToVisibilityConverter}}" />
                     </StackPanel>
                 </StackPanel>
-                <StackPanel Margin="0 36 0 36">
-                    <Grid Margin="0 0 0 8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" VerticalAlignment="Bottom" Orientation="Horizontal">
-                            <TextBlock Margin="0 0 4 0" FontSize="12" Foreground="{StaticResource TextFillColorSecondaryBrush}" loc:L.Value="Files" />
-                            <TextBlock Margin="0 0 16 0" FontSize="12" FontWeight="SemiBold" Text="{Binding ProcessedFilesText}" />
-                            <TextBlock Margin="0 0 4 0" FontSize="12" Foreground="{StaticResource TextFillColorSecondaryBrush}" loc:L.Value="Elapsed" />
-                            <TextBlock Margin="0 0 16 0" FontSize="12" FontWeight="SemiBold" Text="{Binding ElapsedTimeText}" />
-                            <TextBlock Margin="0 0 4 0" FontSize="12" Foreground="{StaticResource TextFillColorSecondaryBrush}" loc:L.Value="Remaining" />
-                            <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding EstimatedRemainingText}" />
-                        </StackPanel>
-                        <TextBlock Grid.Column="1"
-                                   HorizontalAlignment="Right"
-                                   FontSize="20" FontWeight="SemiBold"
-                                   Foreground="#92F1AB"
-                                   Text="{Binding CompressionProgress, StringFormat={}{0}%}" />
-                    </Grid>
-                    <ProgressBar Height="30"
-                                 Minimum="0" Maximum="100"
-                                 Background="{StaticResource CardBackground}"
-                                 Foreground="#92F1AB"
-                                 Value="{Binding CompressionProgress, Mode=OneWay}" />
-                </StackPanel>
-
 
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                    <ui:Button Width="80" Height="35"
-                               Margin="0 0 20 0"
+                    <ui:Button MinWidth="130" Height="38"
+                               Margin="0 0 16 0" Padding="14 0"
                                Command="{Binding PauseCommand}">
-                        <ui:SymbolIcon Filled="True" Symbol="{Binding Folder.FolderActionState, Converter={StaticResource FolderWorkingStateToPauseSymbolConverter}}" />
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0 0 6 0" Filled="True" Symbol="{Binding Folder.FolderActionState, Converter={StaticResource FolderWorkingStateToPauseSymbolConverter}}" />
+                            <TextBlock VerticalAlignment="Center" Text="{Binding PauseResumeButtonText}" />
+                        </StackPanel>
                     </ui:Button>
-                    <ui:Button Width="80" Height="35" Command="{Binding CancelCommand}">
-                        <ui:SymbolIcon Foreground="{StaticResource PaletteRedBrush}" Symbol="Dismiss12" />
+                    <ui:Button MinWidth="130" Height="38" Padding="14 0" Command="{Binding CancelCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0 0 6 0" Foreground="{StaticResource PaletteRedBrush}" Symbol="Dismiss12" />
+                            <TextBlock VerticalAlignment="Center" loc:L.Value="Cancel" />
+                        </StackPanel>
                     </ui:Button>
                 </StackPanel>
-
             </StackPanel>
-
         </DataTemplate>
 
         <DataTemplate x:Key="ResultsTemplate">
@@ -182,19 +258,18 @@
 
             <ui:TextBlock Grid.ColumnSpan="3"
                           Margin="0 0 0 -5" VerticalAlignment="Bottom"
-                          d:Text="F: &gt;SteamGames &gt; common &gt; Hades" FontSize="15" FontWeight="Regular" Foreground="#30FFFFFF"
+                          d:Text="F: &gt;SteamGames &gt; common &gt; Hades" FlowDirection="LeftToRight" FontSize="15" FontWeight="Regular" Foreground="#94A3B8"
                           Text="{Binding Folder.FolderName, Converter={StaticResource TokenisedFolderPathConverter}}"
                           TextTrimming="WordEllipsis" />
 
             <StackPanel Grid.Row="1" Margin="0 0 0 5" Orientation="Horizontal">
                 <ui:TextBlock Margin="0 0 8 -1" VerticalAlignment="Bottom"
-                              loc:L.Value="uncompressed size" FontSize="13" Foreground="#30FFFFFF" />
-                <ui:TextBlock Width="80"
-                              VerticalAlignment="Bottom"
+                              loc:L.Value="uncompressed size" FontSize="13" Foreground="{StaticResource TextFillColorSecondaryBrush}" />
+                <ui:TextBlock VerticalAlignment="Bottom"
                               FontSize="20"
                               Text="{Binding Folder.UncompressedBytes, Converter={StaticResource BytesToReadableConverter}}" />
                 <ui:TextBlock Margin="30 0 8 -1" VerticalAlignment="Bottom"
-                              loc:L.Value="contained files" FontSize="13" Foreground="#30FFFFFF" />
+                              loc:L.Value="contained files" FontSize="13" Foreground="{StaticResource TextFillColorSecondaryBrush}" />
                 <ui:TextBlock VerticalAlignment="Bottom" FontSize="20" Text="{Binding TotalFiles, Converter={StaticResource NumberWithSpacesConverter}}" />
             </StackPanel>
 
@@ -208,9 +283,8 @@
                                Symbol="Circle24" />
                 <ui:TextBlock Margin="10 1 10 0" VerticalAlignment="Center"
                               FontSize="14"
-                              Foreground="{StaticResource TextFillColorTertiaryBrush}">
-                    <!--<Run Text="Status: "/>-->
-                    <Run Foreground="#30FFFFFF" Text="{Binding Folder.FolderActionState, Converter={StaticResource FolderStatusToStringConverter}}" />
+                              Foreground="{StaticResource TextFillColorSecondaryBrush}">
+                    <Run Foreground="#94A3B8" Text="{Binding Folder.FolderActionState, Converter={StaticResource FolderStatusToStringConverter}}" />
                 </ui:TextBlock>
             </StackPanel>
 

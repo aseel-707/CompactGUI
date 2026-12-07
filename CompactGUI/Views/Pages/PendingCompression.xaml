@@ -19,114 +19,19 @@
             <RowDefinition Height="auto" />
             <RowDefinition Height="auto" />
             <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TextBlock Margin="0 30 0 20" VerticalAlignment="Center"
-                      loc:L.Value="Choose Compression" FontSize="14" FontWeight="SemiBold" TextOptions.TextFormattingMode="Display" />
+        <StackPanel Grid.Row="0" Margin="0 20 0 14">
+            <ui:TextBlock VerticalAlignment="Center"
+                          loc:L.Value="Choose Compression" FontSize="16" FontWeight="SemiBold" TextOptions.TextFormattingMode="Display" />
+            <TextBlock Margin="0 4 0 0" FontSize="12"
+                       Foreground="{StaticResource TextFillColorSecondaryBrush}"
+                       loc:L.Value="Tip: XPRESS 8K is best for games · LZX gives maximum space savings"
+                       TextWrapping="Wrap" />
+        </StackPanel>
 
-        <Grid Grid.Row="1" Margin="0 10 0 0" Visibility="Collapsed">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition MaxWidth="200" />
-                <ColumnDefinition Width="1" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-
-            <Border Grid.ColumnSpan="7"
-                    Height="80"
-                    Background="#00FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="6" />
-
-
-            <StackPanel Margin="10 0" VerticalAlignment="Center">
-
-                <TextBlock FontSize="30" FontWeight="SemiBold" Foreground="#50c8ed">
-                    <TextBlock.Text>
-                        <MultiBinding Converter="{StaticResource SelectedModeEstimatedSavingsConverter}" StringFormat="{}≈ {0}">
-                            <Binding Path="Folder.WikiCompressionResults" />
-                            <Binding Path="Folder.CompressionOptions.SelectedCompressionMode" />
-                        </MultiBinding>
-                    </TextBlock.Text>
-                </TextBlock>
-
-                <TextBlock Grid.Row="3" Grid.Column="0"
-                           Margin="30 0 0 6" HorizontalAlignment="Left"
-                           FontSize="12" FontWeight="SemiBold"
-                           Foreground="{StaticResource TextControlForegroundDisabled}"
-                           loc:L.Value="estimated savings" TextOptions.TextFormattingMode="Display" />
-
-            </StackPanel>
-            <Separator Grid.Column="1"
-                       Margin="0 10"
-                       BorderBrush="#40FFFFFF" BorderThickness="1" />
-
-            <Grid Grid.Column="2" Margin="30 10 10 10" VerticalAlignment="Center">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" MinWidth="90" MaxWidth="150" />
-                    <ColumnDefinition Width="*" MaxWidth="100" />
-                    <ColumnDefinition Width="auto" MinWidth="35" />
-                    <ColumnDefinition Width="*" MaxWidth="150" />
-                    <ColumnDefinition Width="*" MinWidth="90" MaxWidth="150" />
-
-                    <ColumnDefinition Width="*" MinWidth="80" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
-
-                <TextBlock FontSize="11" FontWeight="SemiBold"
-                           Foreground="{StaticResource TextControlForegroundDisabled}"
-                           loc:L.Value="Original Size" TextOptions.TextFormattingMode="Display" />
-                <TextBlock Grid.Row="1"
-                           FontSize="20" FontWeight="SemiBold"
-                           Text="{Binding Folder.UncompressedBytes, Converter={StaticResource BytesToReadableConverter}}" />
-
-
-                <ui:SymbolIcon Grid.Row="1" Grid.Column="2"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"
-                               Foreground="{StaticResource TextControlForegroundDisabled}"
-                               Symbol="ArrowRight20" />
-
-
-                <TextBlock Grid.Column="4"
-                           FontSize="11" FontWeight="SemiBold"
-                           Foreground="{StaticResource TextControlForegroundDisabled}"
-                           loc:L.Value="Estimated Size" TextOptions.TextFormattingMode="Display" />
-                <TextBlock Grid.Row="1" Grid.Column="4"
-                           FontSize="20" FontWeight="SemiBold">
-                    <TextBlock.Text>
-                        <MultiBinding Converter="{StaticResource SelectedModeEstimatedSavingsConverter}" ConverterParameter="AB" StringFormat="{}≈ {0}">
-                            <Binding Path="Folder.WikiCompressionResults" />
-                            <Binding Path="Folder.CompressionOptions.SelectedCompressionMode" />
-                        </MultiBinding>
-                    </TextBlock.Text>
-                </TextBlock>
-
-                <ProgressBar Grid.Row="2" Grid.ColumnSpan="6"
-                             Height="8"
-                             Margin="0 5"
-                             Background="#40FFFFFF" BorderThickness="0" FlowDirection="RightToLeft" Foreground="#58d895"
-                             Maximum="{Binding Folder.UncompressedBytes}"
-                             Value="{Binding Folder.BytesSaved, Mode=OneWay}" />
-
-
-            </Grid>
-
-        </Grid>
-
-        <ui:TextBlock Grid.Row="2"
-                      Margin="0 10 0 5" VerticalAlignment="Center"
-                      loc:L.Value="COMPARE METHODS" FontSize="11" FontWeight="SemiBold"
-                      Foreground="{StaticResource TextControlForegroundDisabled}"
-                      TextOptions.TextFormattingMode="Display" Visibility="Collapsed" />
-
-        <WrapPanel Grid.Row="3"
+        <WrapPanel Grid.Row="1"
                    Margin="0 0 0 0"
                    Orientation="Horizontal" ToolTipService.HasDropShadow="True" ToolTipService.Placement="Bottom">
 
@@ -206,11 +111,10 @@
 
         </WrapPanel>
 
-        <Separator Grid.Row="4"
-                   Margin="0 5" VerticalAlignment="Top"
-                   BorderBrush="#20FFFFFF" />
-
-        <Grid x:Name="ConfigurationOptionsHost" Grid.Row="5" Margin="-10 0">
+        <Border Grid.Row="2"
+                Margin="0 10 0 0" Padding="16 10"
+                Background="#10FFFFFF" BorderBrush="#1EFFFFFF" BorderThickness="1" CornerRadius="10">
+            <Grid x:Name="ConfigurationOptionsHost">
             <Grid.Resources>
                 <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#50c8ed" />
             </Grid.Resources>
@@ -328,31 +232,46 @@
                     </StackPanel>
                 </CheckBox>
             </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="0 18 0 10" VerticalAlignment="Bottom">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Height="44" MinWidth="220"
+                    HorizontalAlignment="Left" VerticalAlignment="Center"
+                    Background="#2EA043" BorderThickness="0" Foreground="White"
+                    Command="{Binding DataContext.CompressAllCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HomePage}}}">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <ui:SymbolIcon Margin="0 0 8 0" Foreground="White" Symbol="Play24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                               loc:L.Value="Compress" />
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="1"
+                    Height="40"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Background="{StaticResource CardBackgroundFillColorSecondaryBrush}"
+                    Command="{Binding ApplyToAllCommand}"
+                    FontSize="14">
+                <Button.Style>
+                    <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding DataContext.Folders.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HomePage}}}" Value="1">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <TextBlock Text="{Binding DataContext.Folders.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HomePage}}, StringFormat='{}Apply to all {0} folders in queue'}" />
+            </Button>
         </Grid>
-
-        <Separator Grid.Row="6"
-                   Margin="0 5" VerticalAlignment="Top"
-                   BorderBrush="#20FFFFFF" />
-
-
-        <Button Grid.Row="7"
-                Height="40"
-                Margin="0 15 0 10" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                Background="{StaticResource CardBackgroundFillColorSecondaryBrush}"
-                Command="{Binding ApplyToAllCommand}"
-                FontSize="16">
-            <Button.Style>
-                <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
-                    <Setter Property="Visibility" Value="Visible" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding DataContext.Folders.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HomePage}}}" Value="1">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Button.Style>
-            <TextBlock Text="{Binding DataContext.Folders.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HomePage}}, StringFormat='{}Apply to all {0} folders in queue'}" />
-        </Button>
 
     </Grid>
 </UserControl>

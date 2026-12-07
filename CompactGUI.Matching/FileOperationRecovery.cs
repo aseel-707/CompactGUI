@@ -1,13 +1,13 @@
 namespace CompactGUI.Core;
 
-internal enum FileOperationResult
+public enum FileOperationResult
 {
     Success,
     InsufficientDiskSpace,
     Failed
 }
 
-internal static class FileOperationRecovery
+public static class FileOperationRecovery
 {
     private const int ErrorHandleDiskFull = 39;
     private const int ErrorDiskFull = 112;

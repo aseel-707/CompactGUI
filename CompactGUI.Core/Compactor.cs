@@ -175,19 +175,8 @@ public sealed class Compactor : ICompressor, IDisposable
         }
     }
 
-    public static int CalculateSafeWorkerCount(int requestedWorkers, long availableFreeSpace, long largestAllocatedSize, bool containsDiskImage)
-    {
-        int workerCount = Math.Max(1, requestedWorkers);
-        if (containsDiskImage) return 1;
-        if (largestAllocatedSize <= 0) return workerCount;
-
-        // Keep at least 1x largestAllocatedSize as safety reserve plus 1x per concurrent worker
-        long usableSpace = availableFreeSpace - largestAllocatedSize;
-        if (usableSpace < largestAllocatedSize) return 1;
-
-        long safeWorkers = usableSpace / largestAllocatedSize;
-        return (int)Math.Clamp(safeWorkers, 1, workerCount);
-    }
+    public static int CalculateSafeWorkerCount(int requestedWorkers, long availableFreeSpace, long largestAllocatedSize, bool containsDiskImage) =>
+        CoreAlgorithms.CalculateSafeWorkerCount(requestedWorkers, availableFreeSpace, largestAllocatedSize, containsDiskImage);
 
 
 

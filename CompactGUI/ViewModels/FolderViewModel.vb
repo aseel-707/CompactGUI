@@ -35,6 +35,12 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
     Private _ProcessedFilesText As String = "0 / 0"
 
     <ObservableProperty>
+    Private _ProcessedBytesText As String = "0 B / 0 B"
+
+    <ObservableProperty>
+    Private _PauseResumeButtonText As String = "Pause".LT()
+
+    <ObservableProperty>
     Private _AlwaysShowDetailsCompressionMode As Boolean = False
 
     Private ReadOnly _operationStopwatch As New Stopwatch()
@@ -46,6 +52,7 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
     Private ReadOnly _snackbarService As CustomSnackBarService
     Private ReadOnly _compressableFolderService As CompressableFolderService
     Private ReadOnly _appSettings As Core.Settings.Settings
+    Private ReadOnly _mainWindowViewModel As MainWindowViewModel
 
     Public Sub New(folder As CompressableFolder, watcher As Watcher.Watcher, snackbarService As CustomSnackBarService, compressableFolderService As CompressableFolderService)
         Me.Folder = folder
@@ -53,6 +60,7 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
         _snackbarService = snackbarService
         _compressableFolderService = compressableFolderService
         _appSettings = Application.GetService(Of Core.Settings.ISettingsService)().AppSettings
+        _mainWindowViewModel = Application.GetService(Of MainWindowViewModel)()
 
         AddHandler folder.PropertyChanged, AddressOf OnFolderPropertyChanged
         AddHandler folder.CompressionOptions.PropertyChanged, AddressOf OnFolderCompressionOptionsPropertyChanged
@@ -60,6 +68,8 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
 
         _statsTimer = New DispatcherTimer With {.Interval = TimeSpan.FromMilliseconds(500)}
         AddHandler _statsTimer.Tick, AddressOf OnStatsTimerTick
+
+        PauseResumeButtonText = If(folder.FolderActionState = ActionState.Paused, "Resume".LT(), "Pause".LT())
 
         If folder.FolderActionState = ActionState.Working Then
             StartLiveStats()
@@ -73,9 +83,31 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
         ElapsedTimeText = "00:00"
         EstimatedRemainingText = "--:--"
         ProcessedFilesText = $"0 / {If(Folder?.AnalysisResults?.Count, 0):N0}"
+        ProcessedBytesText = $"0 B / {FormatBytesReadable(If(Folder?.UncompressedBytes, 0L))}"
         _operationStopwatch.Restart()
         _statsTimer.Start()
     End Sub
+
+    Private Shared Function FormatBytesReadable(bytes As Long) As String
+        If bytes <= 0 Then Return "0 B"
+
+        Const kb As Double = 1024.0
+        Const mb As Double = kb * 1024.0
+        Const gb As Double = mb * 1024.0
+        Const tb As Double = gb * 1024.0
+
+        If bytes >= tb Then
+            Return $"{bytes / tb:0.0} TB"
+        ElseIf bytes >= gb Then
+            Return $"{bytes / gb:0.0} GB"
+        ElseIf bytes >= mb Then
+            Return $"{bytes / mb:0.0} MB"
+        ElseIf bytes >= kb Then
+            Return $"{bytes / kb:0} KB"
+        Else
+            Return $"{bytes} B"
+        End If
+    End Function
 
     Private Sub OnStatsTimerTick(sender As Object, e As EventArgs)
         UpdateLiveTimeStats()
@@ -122,19 +154,22 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
 
     Public ReadOnly Property TotalCompressedFiles As Integer
         Get
+            If Folder?.AnalysisResults Is Nothing Then Return 0
             Return Folder.AnalysisResults.Where(Function(x) x.CompressionMode <> Core.WOFCompressionAlgorithm.NO_COMPRESSION).Count()
         End Get
     End Property
 
     Public ReadOnly Property TotalFiles As Integer
         Get
+            If Folder?.AnalysisResults Is Nothing Then Return 0
             Return Folder.AnalysisResults.Count
         End Get
     End Property
 
     Public ReadOnly Property DominantCompressionMode As Core.WOFCompressionAlgorithm
         Get
-            Return Folder?.AnalysisResults _
+            If Folder?.AnalysisResults Is Nothing Then Return Core.WOFCompressionAlgorithm.NO_COMPRESSION
+            Return Folder.AnalysisResults _
             .Where(Function(x) x.CompressionMode <> Core.WOFCompressionAlgorithm.NO_COMPRESSION) _
             .GroupBy(Function(x) x.CompressionMode) _
             .OrderByDescending(Function(g) g.Count()) _
@@ -181,6 +216,8 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
 
     Private Sub OnFolderPropertyChanged(sender As Object, e As PropertyChangedEventArgs)
         If e.PropertyName = NameOf(Folder.FolderActionState) Then
+            PauseResumeButtonText = If(Folder.FolderActionState = ActionState.Paused, "Resume".LT(), "Pause".LT())
+
             Select Case Folder.FolderActionState
                 Case ActionState.Working
                     If Not _operationStopwatch.IsRunning Then
@@ -191,12 +228,22 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
                             _statsTimer.Start()
                         End If
                     End If
+                    If _mainWindowViewModel IsNot Nothing Then
+                        _mainWindowViewModel.TaskbarProgressState = System.Windows.Shell.TaskbarItemProgressState.Normal
+                    End If
                 Case ActionState.Paused
                     _operationStopwatch.Stop()
                     _statsTimer.Stop()
+                    If _mainWindowViewModel IsNot Nothing Then
+                        _mainWindowViewModel.TaskbarProgressState = System.Windows.Shell.TaskbarItemProgressState.Paused
+                    End If
                 Case Else
                     _operationStopwatch.Reset()
                     _statsTimer.Stop()
+                    If _mainWindowViewModel IsNot Nothing Then
+                        _mainWindowViewModel.TaskbarProgressState = System.Windows.Shell.TaskbarItemProgressState.None
+                        _mainWindowViewModel.TaskbarProgressValue = 0
+                    End If
             End Select
 
             OnPropertyChanged(NameOf(IsAnalysing))
@@ -208,12 +255,18 @@ Public NotInheritable Class FolderViewModel : Inherits ObservableObject : Implem
         ElseIf e.PropertyName = NameOf(Folder.CompressionProgress) Then
             Dim prog = Folder.CompressionProgress
             CompressionProgress = prog.ProgressPercent
-            CompressionProgressFile = If(prog.FileName, String.Empty).Replace(Folder.FolderName, "")
+            Dim rawFileName = If(prog.FileName, String.Empty)
+            CompressionProgressFile = If(String.IsNullOrEmpty(Folder.FolderName), rawFileName, rawFileName.Replace(Folder.FolderName, ""))
             CompressionStatusMessage = GetCompressionStatusMessage(prog.Status)
             _lastProcessedBytes = prog.ProcessedBytes
             _lastTotalBytes = prog.TotalBytes
             If prog.TotalFiles > 0 Then
                 ProcessedFilesText = $"{prog.ProcessedFiles:N0} / {prog.TotalFiles:N0}"
+            End If
+            ProcessedBytesText = $"{FormatBytesReadable(prog.ProcessedBytes)} / {FormatBytesReadable(If(prog.TotalBytes > 0, prog.TotalBytes, Folder.UncompressedBytes))}"
+            If Folder.FolderActionState = ActionState.Working AndAlso _mainWindowViewModel IsNot Nothing Then
+                _mainWindowViewModel.TaskbarProgressValue = Math.Clamp(prog.ProgressPercent / 100.0, 0.0, 1.0)
+                _mainWindowViewModel.TaskbarProgressState = System.Windows.Shell.TaskbarItemProgressState.Normal
             End If
             UpdateLiveTimeStats()
 

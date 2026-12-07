@@ -60,21 +60,11 @@ public static class SharedMethods
         }
     }
 
-    private static string NormalizeLocalDrivePath(string folder)
-    {
-        if (folder.Length < 2 || folder[1] != ':' || !char.IsAsciiLetter(folder[0])) return folder;
+    private static string NormalizeLocalDrivePath(string folder) =>
+        CoreAlgorithms.NormalizeLocalDrivePath(folder);
 
-        return char.ToUpperInvariant(folder[0]) + folder[1..];
-    }
-
-    internal static bool IsPathWithinDirectory(string path, string directory)
-    {
-        string normalizedPath = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        string normalizedDirectory = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-
-        return normalizedPath.Equals(normalizedDirectory, StringComparison.OrdinalIgnoreCase)
-            || normalizedPath.StartsWith(normalizedDirectory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
-    }
+    internal static bool IsPathWithinDirectory(string path, string directory) =>
+        CoreAlgorithms.IsPathWithinDirectory(path, directory);
 
     private static bool IsSupportedLocalNtfsDrive(string folder)
     {
@@ -128,16 +118,8 @@ public static class SharedMethods
 
     }
 
-    public static bool IsDiskImage(string fileName)
-    {
-        ReadOnlySpan<char> extension = Path.GetExtension(fileName.AsSpan());
-        return extension.Equals(".vhd", StringComparison.OrdinalIgnoreCase)
-            || extension.Equals(".vhdx", StringComparison.OrdinalIgnoreCase)
-            || extension.Equals(".vmdk", StringComparison.OrdinalIgnoreCase)
-            || extension.Equals(".qcow2", StringComparison.OrdinalIgnoreCase)
-            || extension.Equals(".img", StringComparison.OrdinalIgnoreCase)
-            || extension.Equals(".iso", StringComparison.OrdinalIgnoreCase);
-    }
+    public static bool IsDiskImage(string fileName) =>
+        CoreAlgorithms.IsDiskImage(fileName);
 
 
 

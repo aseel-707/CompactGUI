@@ -1,0 +1,187 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "CompactGUI.Matching/CoreAlgorithms.cs",
+  "language": "csharp",
+  "kind": "ffi",
+  "crate_name": "corealgorithms-rs",
+  "exports": [
+    {
+      "name": "CalculateSafeWorkerCount",
+      "file": "CompactGUI.Matching/CoreAlgorithms.cs",
+      "line": 5,
+      "params": [
+        {
+          "name": "requestedWorkers",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "availableFreeSpace",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "largestAllocatedSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "containsDiskImage",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "CompactGUI.Core.CoreAlgorithms.CalculateSafeWorkerCount(int requestedWorkers, long availableFreeSpace, long largestAllocatedSize, bool containsDiskImage)"
+    },
+    {
+      "name": "IsDiskImage",
+      "file": "CompactGUI.Matching/CoreAlgorithms.cs",
+      "line": 22,
+      "params": [
+        {
+          "name": "fileName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "bool",
+      "prototype": "CompactGUI.Core.CoreAlgorithms.IsDiskImage(string fileName)"
+    },
+    {
+      "name": "NormalizeLocalDrivePath",
+      "file": "CompactGUI.Matching/CoreAlgorithms.cs",
+      "line": 33,
+      "params": [
+        {
+          "name": "folder",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "string",
+      "prototype": "CompactGUI.Core.CoreAlgorithms.NormalizeLocalDrivePath(string folder)"
+    },
+    {
+      "name": "IsPathWithinDirectory",
+      "file": "CompactGUI.Matching/CoreAlgorithms.cs",
+      "line": 39,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "directory",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "bool",
+      "prototype": "CompactGUI.Core.CoreAlgorithms.IsPathWithinDirectory(string path, string directory)"
+    },
+    {
+      "name": "EstimateRemainingSeconds",
+      "file": "CompactGUI.Matching/CoreAlgorithms.cs",
+      "line": 48,
+      "params": [
+        {
+          "name": "elapsedSeconds",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "double"
+        },
+        {
+          "name": "processedBytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "totalBytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "progressPercent",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "CompactGUI.Core.CoreAlgorithms.EstimateRemainingSeconds(double elapsedSeconds, long processedBytes, long totalBytes, int progressPercent)"
+    },
+    {
+      "name": "FormatDurationSeconds",
+      "file": "CompactGUI.Matching/CoreAlgorithms.cs",
+      "line": 71,
+      "params": [
+        {
+          "name": "totalSeconds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "string",
+      "prototype": "CompactGUI.Core.CoreAlgorithms.FormatDurationSeconds(long totalSeconds)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

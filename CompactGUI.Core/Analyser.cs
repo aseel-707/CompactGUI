@@ -32,19 +32,6 @@ public sealed class Analyser : IDisposable
     public long UncompressedBytes;
     public bool ContainsCompressedFiles;
 
-    private static long GetTotalCompressedBytes(List<AnalysedFileDetails> fileCompressionDetailsList)
-    {
-        return fileCompressionDetailsList.Sum(f => f.CompressedSize);
-    }
-    private static long GetTotalUncompressedBytes(List<AnalysedFileDetails> fileCompressionDetailsList)
-    {
-        return fileCompressionDetailsList.Sum(f => f.UncompressedSize);
-    }
-    private static bool GetContainsCompressedFiles(List<AnalysedFileDetails> fileCompressionDetailsList)
-    {
-        return fileCompressionDetailsList.Any(f => f.CompressionMode != WOFCompressionAlgorithm.NO_COMPRESSION);
-    }
-
 
     private List<AnalysedFileDetails>? _analysedFileDetails;
 
@@ -79,8 +66,6 @@ public sealed class Analyser : IDisposable
                 .OfType<AnalysedFileDetails>()
                 .ToList();
 
-            IsDirectStorage = allFiles.Any(f => Path.GetFileName(f).Equals("dstorage.dll", StringComparison.OrdinalIgnoreCase));
-
             AnalysedFileDetails = fileDetails;
         }
         catch (Exception ex)
@@ -92,9 +77,25 @@ public sealed class Analyser : IDisposable
         
         _folderMonitor.Reset();
 
-        CompressedBytes = GetTotalCompressedBytes(AnalysedFileDetails);
-        UncompressedBytes = GetTotalUncompressedBytes(AnalysedFileDetails);
-        ContainsCompressedFiles = GetContainsCompressedFiles(AnalysedFileDetails);
+        long compressedTotal = 0;
+        long uncompressedTotal = 0;
+        bool hasCompressed = false;
+        bool hasDirectStorage = false;
+
+        foreach (var f in AnalysedFileDetails)
+        {
+            compressedTotal += f.CompressedSize;
+            uncompressedTotal += f.UncompressedSize;
+            if (!hasCompressed && f.CompressionMode != WOFCompressionAlgorithm.NO_COMPRESSION)
+                hasCompressed = true;
+            if (!hasDirectStorage && Path.GetFileName(f.FileName.AsSpan()).Equals("dstorage.dll", StringComparison.OrdinalIgnoreCase))
+                hasDirectStorage = true;
+        }
+
+        CompressedBytes = compressedTotal;
+        UncompressedBytes = uncompressedTotal;
+        ContainsCompressedFiles = hasCompressed;
+        IsDirectStorage = hasDirectStorage;
         AnalyserLog.AnalysisCompleted(_logger, FolderName, Math.Round(sw.Elapsed.TotalSeconds, 3), CompressedBytes, UncompressedBytes, ContainsCompressedFiles);
 
         return AnalysedFileDetails;
@@ -118,7 +119,7 @@ public sealed class Analyser : IDisposable
 
             return new AnalysedFileDetails { FileName = file, Attributes = fileInfo.Attributes, CompressedSize = compressedSize, UncompressedSize = uncompressedSize, CompressionMode = compressionMode};
         }
-        catch (IOException ex)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             AnalyserLog.ProcessingFileFailed(_logger, file, ex.Message);
             return null;

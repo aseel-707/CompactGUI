@@ -73,4 +73,29 @@ public class StabilityTests
     {
         Assert.Equal(expected, Compactor.CalculateSafeWorkerCount(requested, freeSpace, largestFile, containsDiskImage));
     }
+
+    [Fact]
+    public async Task Analyser_SinglePass_DetectsDirectStorageAndComputesSizes()
+    {
+        string tempDir = Path.Combine(Path.GetTempPath(), "CompactGUI_AnalyserTest_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            await File.WriteAllBytesAsync(Path.Combine(tempDir, "data.bin"), new byte[4096]);
+            await File.WriteAllBytesAsync(Path.Combine(tempDir, "dstorage.dll"), new byte[1024]);
+
+            using var analyser = new Analyser(tempDir, Microsoft.Extensions.Logging.Abstractions.NullLogger<Analyser>.Instance);
+            var files = await analyser.GetAnalysedFilesAsync(CancellationToken.None);
+
+            Assert.NotNull(files);
+            Assert.Equal(2, files.Count);
+            Assert.True(analyser.IsDirectStorage);
+            Assert.Equal(5120, analyser.UncompressedBytes);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+                Directory.Delete(tempDir, true);
+        }
+    }
 }

@@ -63,26 +63,80 @@
 
         <StackPanel x:Name="FreshLaunchSelector"
                     Grid.Row="0" Grid.RowSpan="2" Grid.ColumnSpan="3"
-                    Margin="0 -90 0 0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Width="560" Margin="0 -50 0 0"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
                     Visibility="{Binding HomeViewIsFresh, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
-            <Label HorizontalAlignment="Center">
-                <TextBlock loc:L.Value="CompactGUI" FontSize="32" />
-            </Label>
-            <Border Width="70" Height="20"
-                    Background="#20f44336" CornerRadius="10"
-                    Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
-                           loc:L.Value="Admin" FontSize="12" Foreground="White" />
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <TextBlock loc:L.Value="CompactGUI" FontSize="34" FontWeight="SemiBold" />
+                <Border Height="22" Margin="10 4 0 0" Padding="8 0"
+                        VerticalAlignment="Center"
+                        Background="#30f44336" CornerRadius="11"
+                        Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                               loc:L.Value="Admin" FontSize="11" FontWeight="SemiBold" Foreground="White" />
+                </Border>
+            </StackPanel>
 
+            <TextBlock Margin="0 6 0 24" HorizontalAlignment="Center"
+                       FontSize="13" Foreground="{StaticResource TextFillColorSecondaryBrush}"
+                       loc:L.Value="Compress games and folders transparently to save disk space"
+                       TextAlignment="Center" TextWrapping="Wrap" />
+
+            <Border Padding="28 30"
+                    Background="#10FFFFFF" BorderBrush="#3092F1AB" BorderThickness="1.5" CornerRadius="14">
+                <StackPanel HorizontalAlignment="Center">
+                    <ui:SymbolIcon Margin="0 0 0 12" HorizontalAlignment="Center"
+                                   FontSize="42" Foreground="#92F1AB" Symbol="FolderAdd24" />
+                    <TextBlock Margin="0 0 0 6" HorizontalAlignment="Center"
+                               FontSize="16" FontWeight="SemiBold"
+                               loc:L.Value="Drag and drop a folder here" />
+                    <TextBlock Margin="0 0 0 20" HorizontalAlignment="Center"
+                               FontSize="12" Foreground="{StaticResource TextFillColorSecondaryBrush}"
+                               loc:L.Value="Or browse to choose a game or program folder" />
+                    <Button x:Name="BtnAddFolder1"
+                            Width="260" Height="44"
+                            HorizontalAlignment="Center" HorizontalContentAlignment="Stretch"
+                            Background="#2EA043" BorderThickness="0" Foreground="White">
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0 0 8 0" Foreground="White" Symbol="FolderOpen24" />
+                            <TextBlock VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Foreground="White"
+                                       loc:L.Value="Select a folder to compress" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
             </Border>
-            <Button x:Name="BtnAddFolder1"
-                    Width="300" Height="40"
-                    Margin="0 20 0 0" HorizontalContentAlignment="Stretch">
-                <Grid>
-                    <ui:SymbolIcon HorizontalAlignment="Left" Symbol="Search12" />
-                    <TextBlock HorizontalAlignment="Center" loc:L.Value="select a folder" />
-                </Grid>
-            </Button>
+
+            <Grid Margin="0 22 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Margin="0 0 6 0" Padding="10 10" Background="#0AFFFFFF" CornerRadius="8">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock HorizontalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="#92F1AB" Text="1" />
+                        <TextBlock Margin="0 3 0 0" HorizontalAlignment="Center" FontSize="11"
+                                   Foreground="{StaticResource TextFillColorSecondaryBrush}"
+                                   loc:L.Value="Pick a folder" TextAlignment="Center" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Margin="3 0 3 0" Padding="10 10" Background="#0AFFFFFF" CornerRadius="8">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock HorizontalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="#92F1AB" Text="2" />
+                        <TextBlock Margin="0 3 0 0" HorizontalAlignment="Center" FontSize="11"
+                                   Foreground="{StaticResource TextFillColorSecondaryBrush}"
+                                   loc:L.Value="Choose mode (XPRESS 8K)" TextAlignment="Center" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Margin="6 0 0 0" Padding="10 10" Background="#0AFFFFFF" CornerRadius="8">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock HorizontalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="#92F1AB" Text="3" />
+                        <TextBlock Margin="0 3 0 0" HorizontalAlignment="Center" FontSize="11"
+                                   Foreground="{StaticResource TextFillColorSecondaryBrush}"
+                                   loc:L.Value="Click Compress" TextAlignment="Center" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
 
             <StackPanel.RenderTransform>
                 <TranslateTransform x:Name="Transform" Y="20" />

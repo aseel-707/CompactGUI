@@ -24,6 +24,9 @@
                  WindowCornerPreference="Round"
                  WindowStartupLocation="CenterScreen"
                  mc:Ignorable="d">
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding TaskbarProgressState}" ProgressValue="{Binding TaskbarProgressValue}" />
+    </Window.TaskbarItemInfo>
     <bh:Interaction.Triggers>
 
         <bh:EventTrigger EventName="Closing">
@@ -205,17 +208,14 @@
               Margin="0" Panel.ZIndex="-1"
               ClipToBounds="True">
 
-            <Border Background="#ffffff" />
             <Border>
                 <Border.Background>
-                    <LinearGradientBrush Opacity="1" StartPoint="0.5,0.5" EndPoint="0.5,1">
-                        <GradientStop Offset="0" Color="#500D2A41" />
-                        <GradientStop Offset="1" Color="#FF0D2A41" />
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#0F172A" />
+                        <GradientStop Offset="1" Color="#111827" />
                     </LinearGradientBrush>
                 </Border.Background>
             </Border>
-
-            <Border Background="#1f3448" Opacity="0.75" />
 
             <!--<ui:Image x:Name="DefaultBG" Stretch="UniformToFill" Opacity="0.66" Margin="-20" RenderOptions.BitmapScalingMode="HighQuality">
                 <ui:Image.Effect>
@@ -228,7 +228,7 @@
                                 Margin="-75" HorizontalAlignment="Center" VerticalAlignment="Center"
                                 ClipToBounds="True"
                                 NewSource="{Binding BackgroundImage}"
-                                Opacity="1" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill">
+                                Opacity="0.18" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill">
                 <local:ImageControl.OpacityMask>
                     <LinearGradientBrush StartPoint="0,0.2" EndPoint="0,1">
                         <GradientStop Offset="0.0" Color="#00FFFFFF" />
@@ -249,7 +249,7 @@
                         <BeginStoryboard>
                             <Storyboard>
 
-                                <DoubleAnimation Storyboard.TargetProperty="(Image.Opacity)" From="0" To="0.8" Duration="0:0:0.5">
+                                <DoubleAnimation Storyboard.TargetProperty="(Image.Opacity)" From="0" To="0.18" Duration="0:0:0.5">
                                     <DoubleAnimation.EasingFunction>
                                         <QuadraticEase EasingMode="EaseInOut" />
                                     </DoubleAnimation.EasingFunction>

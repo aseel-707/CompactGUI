@@ -12,22 +12,24 @@ namespace CompactGUI.Core;
 public sealed class Uncompactor : ICompressor, IDisposable
 {
 
+    private readonly record struct UncompactFileItem(string FileName, long FileSize);
+
     private readonly IReadOnlyList<string> filesList;
     private readonly ILogger<Uncompactor> _logger;
-    private readonly ParallelFileRunner<string> runner;
+    private readonly ParallelFileRunner<UncompactFileItem> runner;
 
     public Uncompactor(IReadOnlyList<string> filesList, ILogger<Uncompactor>? logger = null)
     {
         this.filesList = filesList ?? throw new ArgumentNullException(nameof(filesList));
         _logger = logger ?? NullLogger<Uncompactor>.Instance;
-        runner = new ParallelFileRunner<string>(new ParallelFileRunnerOptions<string>
+        runner = new ParallelFileRunner<UncompactFileItem>(new ParallelFileRunnerOptions<UncompactFileItem>
         {
-            GetFileName = file => file,
-            GetProgressWeight = _ => 1,
-            ProcessFile = WOFDecompressFile,
-            OnProcessing = file => UncompactorLog.ProcessingFile(_logger, file),
-            GetRecoveryOrder = GetFileLength,
-            ProgressInterval = TimeSpan.FromMilliseconds(200)
+            GetFileName = item => item.FileName,
+            GetProgressWeight = item => item.FileSize,
+            ProcessFile = item => WOFDecompressFile(item.FileName),
+            OnProcessing = item => UncompactorLog.ProcessingFile(_logger, item.FileName),
+            GetRecoveryOrder = item => item.FileSize,
+            ProgressInterval = TimeSpan.FromMilliseconds(150)
         });
     }
 
@@ -37,11 +39,18 @@ public sealed class Uncompactor : ICompressor, IDisposable
         int failedFileCount = 0;
         if (maxParallelism <= 0) maxParallelism = Environment.ProcessorCount;
 
+        // Sort largest files first (LPT scheduling) and use real byte weights for accurate progress/ETA.
+        var weightedFiles = filesList
+            .Select(f => new UncompactFileItem(f, Math.Max(1L, GetFileLength(f))))
+            .OrderByDescending(item => item.FileSize)
+            .ToList();
+        long totalBytes = weightedFiles.Sum(item => item.FileSize);
+
         UncompactorLog.StartingDecompression(_logger, totalFiles, maxParallelism);
         Stopwatch sw = Stopwatch.StartNew();
         try
         {
-            failedFileCount = await runner.RunAsync(filesList, totalFiles, maxParallelism, progressMonitor).ConfigureAwait(false);
+            failedFileCount = await runner.RunAsync(weightedFiles, totalBytes, maxParallelism, progressMonitor).ConfigureAwait(false);
         }
         catch (OperationCanceledException) {
             UncompactorLog.DecompressionCanceled(_logger);

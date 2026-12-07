@@ -1,0 +1,220 @@
+{"fn":"GetExcludedFiles","args":["atrailing.",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  ",[],["ünïcödé","src/a/b.ts","{name} has {count} items"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["Hello Worldstraße",["\uD83D\uDE00"],["ΣΊΣΥΦΟΣ","日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",["ab","straße"],[":.leading"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[":",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["line1\nline2",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  :",[],["key_name-1\uD83D\uDE00","a:b:c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ns:key.path",["emoji \uD83D\uDC4D\uD83C\uDFFD mix","line1\nline2"],["./x/**/*.jsoné","{name} has {count} items  padded  "]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mix",["日本語のテキスト","  padded  ","key_name-1"],["é","ünïcödéİstanbul",":"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",["Hello World","src/a/b.ts"],["ünïcödé","a.b.c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mix",["a.b.c","a\uD83D\uDE00b\uD83D\uDE00c","key_name-1"],[":","ünïcödé"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣ",["a\uD83D\uDE00b\uD83D\uDE00c",":"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",["trailing.","{name} has {count} items","./x/**/*.json"],["a..b","a..b","hello worldhello world"]],"error":"The path is empty. (Parameter 'relativeTo')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["tab\tseparated",["trailing."],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello world",["abc","日本語のテキスト"],["a.b.chello","a:b:c","helloünïcödé"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["key_name-1",["日本語のテキストé","ns:key.path","hello"],["key_name-1","\uD83D\uDE00"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["HELLO",[":"],["tab\tseparated","emoji \uD83D\uDC4D\uD83C\uDFFD mix","\uFEFFbomline1\nline2"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00",["ns:key.path","straße"],["日本語のテキスト","line1\nline2","./x/**/*.json"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",[],["trailing."]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello world",["src/a/b.ts","emoji \uD83D\uDC4D\uD83C\uDFFD mix","HELLO\uD83D\uDE00"],["hello world","trailing.","straße"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello",["İstanbul","straße","日本語のテキスト"],["tab\tseparated"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00:",["HELLOHELLO","hello world","abns:key.path"],["hello"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00",["İstanbul","\uD83D\uDE00","\uD83D\uDE00"],[".leading","hello worldsrc/a/b.ts"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ab",["a"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",["hello./x/**/*.json","ékey_name-1",":"],["İstanbul","a..b"]],"error":"The path is empty. (Parameter 'relativeTo')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["line1\nline2",["İstanbul","HELLO","hello"],["ΣΊΣΥΦΟΣ"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["key_name-1",["ΣΊΣΥΦΟΣ"],["straße","a:b:c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["line1\nline2",["src/a/b.ts","ΣΊΣΥΦΟΣ"],["  padded  ","  padded  "]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["src/a/b.ts",["a\uD83D\uDE00b\uD83D\uDE00c","Hello World"],["{name} has {count} items","\uD83D\uDE00","trailing."]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",["","src/a/b.ts","é"],["a.b.c\uFEFFbom","a.b.c"]],"error":"The path is empty. (Parameter 'path')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["İstanbul",["a:b:c","a..b"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["trailing.",["a","  padded  ","İstanbul"],["\uD83D\uDE00","a.b.c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello world",["Hello World"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[":",["./x/**/*.jsonHello World"],["ns:key.pathstraße"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["tab\tseparated.leading",[],["日本語のテキスト","ünïcödé"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello worldtrailing.",["İstanbul","a..b","a:b:c"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a.b.c",["\uFEFFbom","key_name-1.leading"],["","ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a..b",[],["ab{name} has {count} items","  padded  ","trailing."]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",["emoji \uD83D\uDC4D\uD83C\uDFFD mix\uD83D\uDE00"],["HELLO"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",[],["hellostraße"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキスト",["İstanbul"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mix",["ΣΊΣΥΦΟΣ"],["./x/**/*.json",":"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom  padded  ",[],["src/a/b.ts","abc","HELLO"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a",[],["tab\tseparated","İstanbul"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["HELLO",["\uFEFFbom","key_name-1"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a..b",["a:b:c","\uFEFFbomΣΊΣΥΦΟΣ","trailing."],["trailing."]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00",["ΣΊΣΥΦΟΣ"],["İstanbula\uD83D\uDE00b\uD83D\uDE00c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a",["a.b.c","ns:key.path"],["İstanbul","helloemoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a\uD83D\uDE00b\uD83D\uDE00c",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",["é",".leading"],["\uFEFFbom",".leading"]],"ok":["A:\\b:c\\.leading"],"post":true}
+{"fn":"GetExcludedFiles","args":["Hello World",["hello","İstanbulsrc/a/b.ts"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣ",["ünïcödé"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  trailing.",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣ",["a\uD83D\uDE00b\uD83D\uDE00c","line1\nline2é"],["src/a/b.ts","a"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00",["./x/**/*.json"],["\uFEFFbom","tab\tseparated","HELLO"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",[],["line1\nline2abc","straße"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["abc",["abc","abc","key_name-1line1\nline2"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",["é",":","  padded  hello"],["ΣΊΣΥΦΟΣ","straßeemoji \uD83D\uDC4D\uD83C\uDFFD mix","é"]],"error":"The path is empty. (Parameter 'relativeTo')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["a.b.c",["  padded  a.b.c"],["emoji \uD83D\uDC4D\uD83C\uDFFD mix",":ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00",["abc"],["a:b:c","tab\tseparated",""]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣHELLO",[],["İstanbul.leading"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["tab\tseparated",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.jsonhello",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.json",["\uD83D\uDE00İstanbul","straße"],["emoji \uD83D\uDC4D\uD83C\uDFFD mix","İstanbul"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["HELLO",["  padded  "],["emoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.json",["trailing.","helloline1\nline2"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["İstanbul",["ns:key.path","ünïcödé","éemoji \uD83D\uDC4D\uD83C\uDFFD mix"],["src/a/b.tshello world","./x/**/*.json\uFEFFbom","a\uD83D\uDE00b\uD83D\uDE00c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",["ns:key.path","hello worldabc"],["  padded  İstanbul","é","\uD83D\uDE00"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["src/a/b.ts.leading",["a\uD83D\uDE00b\uD83D\uDE00c  padded  "],["src/a/b.ts"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbomtab\tseparated",["a..b"],["ΣΊΣΥΦΟΣ"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a.b.c",["\uFEFFbom","","İstanbul"],["straße.leading","emoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"error":"The path is empty. (Parameter 'path')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",[],["line1\nline2","  padded  line1\nline2","a\uD83D\uDE00b\uD83D\uDE00c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a.b.c",["src/a/b.ts","key_name-1"],["emoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",["\uFEFFbom"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["tab\tseparated",["éé","\uFEFFbom","a..b"],[".leading"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  ",["straße","ünïcödé",""],["a","HELLO"]],"error":"The path is empty. (Parameter 'path')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["tab\tseparated",["ΣΊΣΥΦΟΣ","hello world","ünïcödé"],["  padded  "]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  ",[],["./x/**/*.json"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.json",["HELLO","hello",":"],["hello world","a\uD83D\uDE00b\uD83D\uDE00c","Hello World"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a.b.c",["trailing.","ünïcödé"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello",["é","\uFEFFbom","ab"],["hello world"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["İstanbul",["tab\tseparated","  padded  日本語のテキスト"],["abc","key_name-1\uFEFFbom","a:b:c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",["tab\tseparated"],["a:b:cemoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mix",["\uD83D\uDE00"],["./x/**/*.json","a:b:cemoji \uD83D\uDC4D\uD83C\uDFFD mix","日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a\uD83D\uDE00b\uD83D\uDE00ca\uD83D\uDE00b\uD83D\uDE00c",[],["\uD83D\uDE00","a..b","ns:key.pathns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["abc",[],["a:b:ctrailing."]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a.b.chello",[],["a{name} has {count} items","abc","ΣΊΣΥΦΟΣ"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣ",["ns:key.patha\uD83D\uDE00b\uD83D\uDE00c","tab\tseparated","key_name-1hello"],[":"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leadingΣΊΣΥΦΟΣ",[],["hello","ünïcödé"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキストa.b.c",["straße","tab\tseparated"],["a:b:c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",["HELLO","a:b:c","ns:key.path.leading"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["Hello World",["ab","a\uD83D\uDE00b\uD83D\uDE00c"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mix",["\uD83D\uDE00","abcünïcödé"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",[],["./x/**/*.json","aa"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbomtrailing.",["trailing."],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["line1\nline2",["ab","ab","a..bİstanbul"],["é","日本語のテキストline1\nline2","a.b.c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ns:key.path",["a","ünïcödé","straße"],["./x/**/*.json","src/a/b.ts","a..b"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  ",["\uD83D\uDE00"],["ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",["emoji \uD83D\uDC4D\uD83C\uDFFD mix","key_name-1","\uD83D\uDE00"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["abc",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",[],["  padded  hello world"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["line1\nline2line1\nline2",["a","a","a..b\uFEFFbom"],["emoji \uD83D\uDC4D\uD83C\uDFFD mixhello world","src/a/b.ts",".leading"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello world",["./x/**/*.json","src/a/b.ts","{name} has {count} items"],["ΣΊΣΥΦΟΣ"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",["trailing."],["trailing.",".leading"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["src/a/b.ts",["key_name-1","tab\tseparatedhello"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",["tab\tseparatedemoji \uD83D\uDC4D\uD83C\uDFFD mix","hello","trailing."],["{name} has {count} items\uD83D\uDE00",".leading","./x/**/*.json"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキスト",["日本語のテキスト","a\uD83D\uDE00b\uD83D\uDE00cHELLO"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["Hello World",["a.b.c","HELLOa\uD83D\uDE00b\uD83D\uDE00c"],["key_name-1"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",["İstanbula..b","Hello World","hello"],["ΣΊΣΥΦΟΣ","emoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",["{name} has {count} items",".leading"],["key_name-1"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキストa..b",[],["hello world","a:b:c","  padded  "]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",["a\uD83D\uDE00b\uD83D\uDE00ca","日本語のテキスト","helloΣΊΣΥΦΟΣ"],["ns:key.path","src/a/b.ts","HELLO"]],"error":"The path is empty. (Parameter 'relativeTo')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":[".leading",["abhello","./x/**/*.json"],["abcabc","  padded  trailing."]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",[],["ns:key.path","Hello World","a..btab\tseparated"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキスト",["İstanbul",":"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a",["éHELLO","abc"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",["Hello World","key_name-1"],["abca","trailing."]],"error":"The path is empty. (Parameter 'relativeTo')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["a..b",[],["é","./x/**/*.json"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  ",["ns:key.path","\uFEFFbom"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["Hello World",["  padded  ","HELLO"],["a..b"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["Hello World",["Hello WorldHello World"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",["straßeİstanbul","日本語のテキスト","ünïcödé./x/**/*.json"],["emoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["key_name-1",["\uD83D\uDE00","src/a/b.ts"],["abc","\uD83D\uDE00"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a",["İstanbul"],["\uD83D\uDE00ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["line1\nline2a.b.c",["key_name-1"],["Hello World","a.b.c","trailing.ab"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.json",["a..b"],["ünïcödé","{name} has {count} items","a..b"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["abc",["ab","日本語のテキスト","\uD83D\uDE00é"],["ab"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["HELLO",["ünïcödé./x/**/*.json","Hello World"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["HELLO./x/**/*.json",[],[""]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",["{name} has {count} items","","é"],["  padded  ","a","a.b.c"]],"error":"The path is empty. (Parameter 'path')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["",["key_name-1","İstanbul","a:b:cemoji \uD83D\uDC4D\uD83C\uDFFD mix"],["İstanbul","Hello World",".leading"]],"error":"The path is empty. (Parameter 'relativeTo')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["ns:key.path",["key_name-1"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a",[],["ΣΊΣΥΦΟΣ"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",["ΣΊΣΥΦΟΣtab\tseparated","","a"],["","a:b:c"]],"error":"The path is empty. (Parameter 'path')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["hello worldΣΊΣΥΦΟΣ",["trailing.{name} has {count} items","","abc"],["hello"]],"error":"The path is empty. (Parameter 'path')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["key_name-1",["é","\uFEFFbom"],["a.b.cabc","\uFEFFbom"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[":",["./x/**/*.json","line1\nline2"],["ns:key.pathsrc/a/b.ts","a\uD83D\uDE00b\uD83D\uDE00c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDE00",[".leading","日本語のテキスト",":"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["trailing.",["{name} has {count} items","key_name-1"],["\uFEFFbom"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["HELLO",["src/a/b.ts","\uD83D\uDE00a\uD83D\uDE00b\uD83D\uDE00c"],["\uD83D\uDE00"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.json",["trailing.","a\uD83D\uDE00b\uD83D\uDE00c"],["HELLO","line1\nline2","Hello World"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ünïcödé",["line1\nline2"],["ünïcödé","a","é"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["abc",[],["tab\tseparated",".leading"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a\uD83D\uDE00b\uD83D\uDE00c",[],["","./x/**/*.jsonline1\nline2"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",["a\uD83D\uDE00b\uD83D\uDE00c","line1\nline2",""],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello",["hello world"],["hello日本語のテキスト","./x/**/*.json"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",["Hello World"],[":"]],"error":"The path is empty. (Parameter 'relativeTo')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["src/a/b.ts",["  padded  "],["\uD83D\uDE00a..b"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["abcé",["a\uD83D\uDE00b\uD83D\uDE00c"],["Hello World","emoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["src/a/b.tstrailing.",[":","a\uD83D\uDE00b\uD83D\uDE00c","line1\nline2"],["a\uD83D\uDE00b\uD83D\uDE00c./x/**/*.json","src/a/b.tshello","ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["trailing.",["ünïcödé"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",["ns:key.path","a:b:c","\uD83D\uDE00"],["ΣΊΣΥΦΟΣ","trailing.","{name} has {count} items"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキスト",["src/a/b.ts"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[":key_name-1",["HELLOé",".leadingemoji \uD83D\uDC4D\uD83C\uDFFD mix"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",["hello","a\uD83D\uDE00b\uD83D\uDE00c"],["a.b.c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[".leading",["straße","hello world","  padded  "],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["src/a/b.ts",["hello world","a:b:c","a"],["a\uD83D\uDE00b\uD83D\uDE00c","{name} has {count} items"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",[],["emoji \uD83D\uDC4D\uD83C\uDFFD mixHello World","a.b.c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["İstanbul",["hello"],[":","ünïcödé",""]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbomé",["tab\tseparated","a.b.c"],["Hello World"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mixhello world",["{name} has {count} items","日本語のテキストkey_name-1","\uD83D\uDE00{name} has {count} items"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello",[],["a.b.c","straße","ΣΊΣΥΦΟΣhello"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ab",["ünïcödé","a:b:c"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",["straßeé"],["ΣΊΣΥΦΟΣ","\uD83D\uDE00","\uD83D\uDE00"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.json",["a\uD83D\uDE00b\uD83D\uDE00cabc","\uD83D\uDE00"],["éé","a:b:c"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["tab\tseparated",["é","straße","日本語のテキスト"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mix",["a..b"],["a:b:c","{name} has {count} items"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["tab\tseparated",["Hello World",":"],["İstanbul","\uFEFFbom"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["HELLO",["a:b:c"],["Hello World","ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",[],["hello","Hello World.leading","straße"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣab",["emoji \uD83D\uDC4D\uD83C\uDFFD mix","src/a/b.ts","{name} has {count} itemssrc/a/b.ts"],["ab","a.b.c","ΣΊΣΥΦΟΣ"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["{name} has {count} items",["a..b","abchello"],["line1\nline2","{name} has {count} items"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["./x/**/*.json",["ab","{name} has {count} items"],[":日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",["line1\nline2"],["tab\tseparated","ab"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a..b",["a..b","İstanbul","\uD83D\uDE00"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a..b",["trailing."],["İstanbul","Hello World","\uFEFFbom"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["key_name-1",["ünïcödéHELLO","İstanbul","a:b:c"],["tab\tseparated"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["{name} has {count} items",[],["a","helloline1\nline2"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",["  padded  "],["src/a/b.ts"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",["\uFEFFbom","日本語のテキスト","ΣΊΣΥΦΟΣ"],["hello world","\uFEFFbom"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["hello",["a..b",".leading","Hello Worldİstanbul"],[""]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["  padded  straße",["./x/**/*.jsonabc"],["","a"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",["a.b.ca.b.c"],["abca.b.c","src/a/b.ts"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",[".leading","a.b.c",""],[""]],"error":"The path is empty. (Parameter 'path')","error_type":"System.ArgumentException","post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣ",["absrc/a/b.ts","HELLO",".leading"],["é"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a.b.c",["a:b:c"],["ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",["line1\nline2","abé"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",["a..b","ns:key.path","./x/**/*.jsonünïcödé"],["İstanbulline1\nline2","key_name-1"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキスト:",["a.b.c"],["İstanbul","İstanbulkey_name-1","{name} has {count} items"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":[":",["a.b.c","trailing.","HELLO"],["hello","line1\nline2","emoji \uD83D\uDC4D\uD83C\uDFFD mix"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["emoji \uD83D\uDC4D\uD83C\uDFFD mix日本語のテキスト",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語のテキスト",["\uD83D\uDE00  padded  ","HELLO","日本語のテキスト"],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",[],["straße"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["line1\nline2",[],["\uD83D\uDE00"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",["a..b","ab","Hello World"],["hello","line1\nline2"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["{name} has {count} items",[],["straßeHELLO","a\uD83D\uDE00b\uD83D\uDE00c","ünïcödé"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:cline1\nline2",["trailing.","Hello World"],["  padded  ","a:b:c","straße"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a:b:c",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",[".leading",".leading","a"],["a:b:c","ns:key.path"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["héllo wörld",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDC4D\uD83C\uDFFD thumbs",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["日本語",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["é",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["İstanbul",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["straße",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ılık ırmak",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uD83D\uDC68‍\uD83D\uDC69‍\uD83D\uDC67 family",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a\u00A0b",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["ΣΊΣΥΦΟΣ",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a\uD83D\uDE00b",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["\uFEFFbom",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a²b x½ y①",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["aⅠb Ⅻ",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["a\uD801\uDC00b \uD835\uDC00bc",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["कि ٣٤",[],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["atrailing.",["b","a","B","é","10","9","a"],["\uFEFFbom日本語のテキスト"]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["atrailing.",[],[]],"ok":[],"post":true}
+{"fn":"GetExcludedFiles","args":["atrailing.",[],["b","a","B","é","10","9","a"]],"ok":[],"post":true}

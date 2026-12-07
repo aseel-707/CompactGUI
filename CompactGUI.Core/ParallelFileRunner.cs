@@ -99,6 +99,7 @@ internal sealed class ParallelFileRunner<T>(ParallelFileRunnerOptions<T> options
             {
                 Interlocked.Add(ref processedWeight, options.GetProgressWeight(file));
                 Interlocked.Increment(ref processedFiles);
+                ReportProgress(progressMonitor, fileName);
             }
             return result;
         }

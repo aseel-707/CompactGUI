@@ -24,6 +24,7 @@
   
   <ItemGroup>
     <ProjectReference Include="..\CompactGUI.Logging\CompactGUI.Logging.csproj" />
+    <ProjectReference Include="..\CompactGUI.Matching\CompactGUI.Matching.csproj" />
   </ItemGroup>
 
 </Project>

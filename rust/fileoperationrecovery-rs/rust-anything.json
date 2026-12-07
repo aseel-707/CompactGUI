@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "CompactGUI.Matching/FileOperationRecovery.cs",
+  "language": "csharp",
+  "kind": "ffi",
+  "crate_name": "fileoperationrecovery-rs",
+  "exports": [
+    {
+      "name": "IsInsufficientDiskSpaceError",
+      "file": "CompactGUI.Matching/FileOperationRecovery.cs",
+      "line": 16,
+      "params": [
+        {
+          "name": "errorCode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "bool",
+      "prototype": "CompactGUI.Core.FileOperationRecovery.IsInsufficientDiskSpaceError(int errorCode)"
+    },
+    {
+      "name": "IsInsufficientDiskSpaceHResult",
+      "file": "CompactGUI.Matching/FileOperationRecovery.cs",
+      "line": 19,
+      "params": [
+        {
+          "name": "hResult",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "bool",
+      "prototype": "CompactGUI.Core.FileOperationRecovery.IsInsufficientDiskSpaceHResult(int hResult)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

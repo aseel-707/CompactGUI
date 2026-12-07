@@ -40,6 +40,8 @@ Public NotInheritable Class LocalisationService
             .ProgramVersion = Application.AppVersionText,
             .OutputMissingTranslationsToDebug = False
         })
+
+        ApplyWindowFlowDirection()
     End Function
 
     Public Function LoadLanguage(languageCode As String) As Boolean
@@ -47,8 +49,26 @@ Public NotInheritable Class LocalisationService
 
         _settingsService.AppSettings.Language = languageCode
         _settingsService.SaveSettings()
+        ApplyWindowFlowDirection()
         Return True
     End Function
+
+    Public Shared Sub ApplyWindowFlowDirection()
+        Dim app = Application.Current
+        If app Is Nothing Then Return
+
+        Dim applyAction As Action = Sub()
+                                        If app.MainWindow Is Nothing Then Return
+                                        Dim isRtl As Boolean = If(L.CurrentCulture?.Name?.StartsWith("ar", StringComparison.OrdinalIgnoreCase), False)
+                                        app.MainWindow.FlowDirection = If(isRtl, System.Windows.FlowDirection.RightToLeft, System.Windows.FlowDirection.LeftToRight)
+                                    End Sub
+
+        If app.Dispatcher.CheckAccess() Then
+            applyAction()
+        Else
+            app.Dispatcher.Invoke(applyAction)
+        End If
+    End Sub
 
     Public Async Function CheckForLanguageUpdate() As Task(Of Boolean)
         Return Await LazyTranslate.CheckForLanguageUpdateAsync(_settingsService.AppSettings.Language, LocalisationBaseUri)

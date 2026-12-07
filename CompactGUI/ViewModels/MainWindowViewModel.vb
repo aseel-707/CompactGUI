@@ -17,6 +17,12 @@ Partial Public Class MainWindowViewModel : Inherits ObservableRecipient : Implem
     <ObservableProperty>
     Private _IsQueueSidebarOpen As Boolean
 
+    <ObservableProperty>
+    Private _TaskbarProgressValue As Double = 0
+
+    <ObservableProperty>
+    Private _TaskbarProgressState As System.Windows.Shell.TaskbarItemProgressState = System.Windows.Shell.TaskbarItemProgressState.None
+
     Private ReadOnly _watcher As Watcher.Watcher
     Private ReadOnly _windowService As IWindowService
     Private ReadOnly _settingsService As ISettingsService
